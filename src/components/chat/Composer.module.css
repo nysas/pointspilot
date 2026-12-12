@@ -1,0 +1,107 @@
+.form {
+  display: grid;
+  gap: 6px;
+}
+.box {
+  display: grid;
+  grid-template-columns: 1fr auto;
+  align-items: end;
+  gap: var(--s-2);
+  padding: 8px;
+  border: 1.5px solid var(--fg);
+  background: var(--surface);
+  box-shadow: 8px 8px 0 rgba(11, 50, 48, 0.12);
+  transition:
+    transform 0.4s var(--spring),
+    box-shadow 0.3s var(--ease-out);
+}
+/* Focus lifts the box a little off its shadow, like a tile picked up. */
+.box:focus-within {
+  outline: 2px solid var(--focus);
+  outline-offset: 3px;
+  transform: translate(-2px, -2px);
+  box-shadow: 10px 10px 0 rgba(11, 50, 48, 0.16);
+}
+.box textarea {
+  width: 100%;
+  min-height: 44px;
+  max-height: 180px;
+  padding: 10px 8px;
+  border: 0;
+  background: transparent;
+  resize: none;
+  line-height: 1.4;
+}
+/* A placeholder never wraps into a second, half-hidden line in a narrow box. */
+.box textarea::placeholder {
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+/* Short screens: the draft grows to about four lines, then scrolls, so the conversation stays in view. */
+@media (max-height: 520px) {
+  .box textarea {
+    max-height: min(180px, 26svh);
+  }
+}
+.box textarea:focus-visible {
+  outline: none;
+}
+.btns {
+  display: flex;
+  gap: 6px;
+}
+.mic {
+  width: 44px;
+  height: 44px;
+  border: 2px solid var(--line-2);
+  border-radius: var(--r-1);
+  background: transparent;
+  display: grid;
+  place-items: center;
+  cursor: pointer;
+  transition:
+    border-color 0.2s,
+    background-color 0.2s,
+    transform 0.3s var(--spring);
+}
+.mic:hover {
+  border-color: var(--fg);
+  background: var(--raise);
+}
+.mic:active {
+  transform: translateY(1px);
+}
+.mic svg {
+  width: 18px;
+  height: 18px;
+}
+.mic[aria-pressed='true'] {
+  background: var(--accent-fill);
+  border-color: var(--fg);
+  color: var(--ink);
+  animation: listen 1.2s steps(2) infinite;
+}
+@keyframes listen {
+  50% {
+    background: var(--gold);
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  .box:focus-within {
+    transform: none;
+  }
+  .mic[aria-pressed='true'] {
+    animation: none;
+  }
+}
+.hint {
+  display: flex;
+  justify-content: space-between;
+  gap: var(--s-2);
+  font: 400 var(--t-xs) / 1.4 var(--f-mono);
+  color: var(--muted);
+}
+.warn {
+  color: var(--bad);
+}

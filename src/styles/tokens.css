@@ -1,0 +1,139 @@
+/*
+ * Design tokens: the Koi Mosaic palette. Every component reads these; nothing hard-codes colour.
+ * Text colours are paired with their backgrounds to pass WCAG 2.1 AA (4.5:1 body, 3:1 large).
+ */
+:root {
+  /* Palette */
+  --water: #90d5ca;
+  --water-2: #6fc3bb;
+  --teal: #4fb1b1;
+  --deep: #17697d;
+  --mint: #eef8f1;
+  --mint-2: #e0ece5;
+  --paper: #f7fcf9;
+  --ink: #0b3230;
+  --ink-2: #26534f;
+  --rust: #a4461a; /* 6.0:1 on mint: the only orange used for text */
+  --orange: #ec7c3c; /* tiles and fills only, never text on light */
+  --red: #d14a3a;
+  --gold: #f3d36b;
+  --cream: #f5f1e6;
+
+  /* Semantic */
+  --bg: var(--mint);
+  --surface: var(--paper);
+  --surface-2: var(--mint-2);
+  --fg: var(--ink);
+  --muted: var(--ink-2);
+  --accent: var(--rust);
+  --accent-fill: var(--orange);
+  --on-accent: #ffffff;
+  --strong: var(--ink); /* solid plates: buttons, balance */
+  --on-strong: #eef8f1;
+  --line: rgba(11, 50, 48, 0.14);
+  --line-2: rgba(11, 50, 48, 0.28);
+  --raise: rgba(11, 50, 48, 0.055);
+  --grid: rgba(11, 50, 48, 0.032); /* quiet enough to sit behind body text */
+  --chrome: rgba(238, 248, 241, 0.86);
+  --ok: #1d6b4f;
+  --ok-bg: #d9f0e3;
+  --warn: #8a4a00;
+  --warn-bg: #fbe8c8;
+  --bad: #a3271b;
+  --bad-bg: #f9dcd6;
+  --focus: #0f6fd1;
+  --shadow: 0 1px 0 rgba(11, 50, 48, 0.08), 0 8px 24px -12px rgba(11, 50, 48, 0.25);
+  --tile-shadow: 4px 4px 0 rgba(11, 50, 48, 0.18);
+
+  /* Type */
+  --f-sans: 'Archivo Variable', 'Archivo', ui-sans-serif, system-ui, -apple-system, 'Segoe UI', sans-serif;
+  --f-mono: 'IBM Plex Mono', ui-monospace, 'SFMono-Regular', Menlo, Consolas, monospace;
+  --t-xs: 12px;
+  --t-sm: 14px;
+  --t-md: 16px;
+  --t-lg: 20px;
+  --t-xl: clamp(26px, 3.2vw, 36px);
+  --t-2xl: clamp(36px, 5.4vw, 64px);
+  --t-3xl: clamp(48px, 9vw, 120px);
+
+  /* Space and shape */
+  --tile: 20px;
+  --s-1: 4px;
+  --s-2: 8px;
+  --s-3: 12px;
+  --s-4: 16px;
+  --s-5: 24px;
+  --s-6: 32px;
+  --s-7: 48px;
+  --s-8: 72px;
+  --r-1: 2px;
+  --r-2: 4px;
+  --header-h: 64px;
+  --wrap: 1320px;
+  --gut: clamp(16px, 3vw, 40px);
+  /* The gap between a page's sections: one rhythm on every work screen, at any height. */
+  --section: clamp(48px, 9vh, 112px);
+
+  /* Motion */
+  --spring: linear(
+    0,
+    0.009,
+    0.035 2.1%,
+    0.141,
+    0.281 6.7%,
+    0.723 12.9%,
+    0.938 16.7%,
+    1.017,
+    1.077,
+    1.121,
+    1.149 24.3%,
+    1.159,
+    1.163,
+    1.161,
+    1.154 29.9%,
+    1.129 32.8%,
+    1.051 39.6%,
+    1.017 43.1%,
+    0.991,
+    0.977 51%,
+    0.974 53.8%,
+    0.975 57.1%,
+    0.997 69.8%,
+    1.003 76.9%,
+    1
+  );
+  --ease-out: cubic-bezier(0.16, 1, 0.3, 1);
+  --ease-inout: cubic-bezier(0.76, 0, 0.24, 1);
+  --ease-water: cubic-bezier(0.22, 1, 0.36, 1);
+
+  color-scheme: light;
+}
+
+/* Dark: follows the system unless the user picked a theme (FR-11). */
+:root[data-theme='dark'] {
+  --bg: #061a1c;
+  --surface: #0a2426;
+  --surface-2: #0e2e30;
+  --fg: #dcefe6;
+  --muted: #9cc4ba;
+  --accent: #f39a62;
+  --accent-fill: #ec7c3c;
+  --on-accent: #061a1c;
+  --strong: #dcefe6;
+  --on-strong: #061a1c;
+  --line: rgba(220, 239, 230, 0.14);
+  --line-2: rgba(220, 239, 230, 0.3);
+  --raise: rgba(220, 239, 230, 0.06);
+  --grid: rgba(144, 213, 202, 0.035);
+  --chrome: rgba(6, 26, 28, 0.86);
+  --ok: #7fd6ad;
+  --ok-bg: rgba(127, 214, 173, 0.14);
+  --warn: #f3c77a;
+  --warn-bg: rgba(243, 199, 122, 0.14);
+  --bad: #ff9c8c;
+  --bad-bg: rgba(255, 156, 140, 0.14);
+  --focus: #6cb6ff;
+  --shadow: 0 1px 0 rgba(0, 0, 0, 0.3), 0 8px 24px -12px rgba(0, 0, 0, 0.6);
+  --tile-shadow: 4px 4px 0 rgba(0, 0, 0, 0.35);
+  color-scheme: dark;
+}

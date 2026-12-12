@@ -1,0 +1,9 @@
+{
+  "extends": "./tsconfig.base.json",
+  "compilerOptions": {
+    "tsBuildInfoFile": "./node_modules/.tmp/tsconfig.server.tsbuildinfo",
+    "lib": ["ES2023"],
+    "types": ["node", "vitest/globals"]
+  },
+  "include": ["src/server", "src/types", "src/lib/schemas.ts", "src/lib/format.ts", "tests/server", "evals"]
+}

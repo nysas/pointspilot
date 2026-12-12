@@ -1,0 +1,50 @@
+/*
+ * Drops in as a solid tile on a spring, holds for a moment, then settles into a quiet note that
+ * stays until the balance changes again, so the change is still there after a modal closes.
+ */
+.delta {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  padding: 5px 8px;
+  background: var(--strong);
+  color: var(--on-strong);
+  font: 700 12px / 1 var(--f-mono);
+  font-variant-numeric: tabular-nums;
+  letter-spacing: 0;
+  white-space: nowrap;
+  box-shadow: 4px 4px 0 rgba(11, 50, 48, 0.18);
+  pointer-events: none;
+  animation:
+    chip-in 0.6s var(--spring) both,
+    chip-settle 0.36s var(--ease-inout) 2.6s forwards;
+}
+.delta i {
+  width: 8px;
+  height: 8px;
+  background: var(--orange);
+}
+.up i {
+  background: var(--teal);
+}
+@keyframes chip-in {
+  from {
+    transform: translateY(-14px) scale(0.85);
+    opacity: 0;
+  }
+}
+/* Settling is a tile flip: it turns edge-on, swaps face at the midpoint, and lands quiet. */
+@keyframes chip-settle {
+  50% {
+    transform: scaleY(0);
+    background: var(--strong);
+    color: var(--on-strong);
+    box-shadow: none;
+  }
+  50.1%,
+  100% {
+    background: var(--surface-2);
+    color: var(--fg);
+    box-shadow: none;
+  }
+}

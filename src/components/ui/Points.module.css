@@ -1,0 +1,36 @@
+.points {
+  display: inline-flex;
+  align-items: baseline;
+  gap: 0.28em;
+  font-variant-numeric: tabular-nums;
+  white-space: nowrap;
+}
+.n {
+  font-weight: 800;
+  font-variation-settings: 'wdth' 78;
+  letter-spacing: -0.01em;
+}
+.unit {
+  font: 500 0.62em / 1 var(--f-mono);
+  letter-spacing: 0.04em;
+  color: inherit;
+  /* High enough for AA contrast on every surface it sits on, in both themes. */
+  opacity: 0.88;
+  text-transform: lowercase;
+}
+.sm {
+  font-size: var(--t-sm);
+}
+.md {
+  font-size: var(--t-lg);
+}
+.lg {
+  font-size: var(--t-xl);
+}
+.xl {
+  font-size: var(--t-2xl);
+  line-height: 0.9;
+}
+.xl .unit {
+  font-size: 0.28em;
+}

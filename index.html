@@ -1,0 +1,27 @@
+<!doctype html>
+<html lang="en-IN">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+    <meta name="theme-color" content="#eef8f1" />
+    <meta
+      name="description"
+      content="PointsPilot: browse your rewards and ask an AI concierge what your points are worth."
+    />
+    <title>PointsPilot</title>
+    <link rel="icon" href="/favicon.svg" type="image/svg+xml" />
+    <script>
+      // Apply the saved or system theme before first paint, so dark mode never flashes light.
+      try {
+        var m = JSON.parse(localStorage.getItem('pp.theme') || '"system"');
+        var dark = m === 'dark' || (m !== 'light' && matchMedia('(prefers-color-scheme: dark)').matches);
+        document.documentElement.dataset.theme = dark ? 'dark' : 'light';
+      } catch (e) {}
+    </script>
+  </head>
+  <body>
+    <noscript>PointsPilot needs JavaScript to run.</noscript>
+    <div id="root"></div>
+    <script type="module" src="/src/main.tsx"></script>
+  </body>
+</html>

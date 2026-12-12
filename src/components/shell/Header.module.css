@@ -1,0 +1,199 @@
+.header {
+  position: fixed;
+  inset: 0 0 auto;
+  z-index: 40;
+  height: var(--header-h);
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--s-3);
+  padding: 0 calc(var(--gut) + var(--menu-sbw, 0px)) 0 var(--gut);
+  background: var(--chrome);
+  backdrop-filter: blur(10px) saturate(1.2);
+  border-bottom: 1px solid var(--line);
+  transition:
+    transform 0.85s var(--ease-inout),
+    background-color 0.3s,
+    border-color 0.3s,
+    box-shadow 0.85s var(--ease-inout);
+}
+/* Styles that lay a surface over the header's row (and the top bar, which is the header's bar). */
+.header[data-clear='true'] {
+  background: transparent;
+  border-color: transparent;
+  backdrop-filter: none;
+}
+/* Styles that move the site take the header with it: the page travels as one sheet. */
+.header[data-moved='true'] {
+  box-shadow: 0 0 0 1px var(--line-2);
+}
+.header[data-moved='true'][data-variant='push-right'] {
+  transform: translateX(calc(-1 * var(--menu-pr-w)));
+}
+.header[data-moved='true'][data-variant='push-down'] {
+  transform: translateY(var(--menu-pdn-h, min(460px, 70svh)));
+}
+/* Pivot by the style that moved it, so a switch mid-travel doesn't jump. */
+.header[data-origin='diagonal'] {
+  transform-origin: 50% 50svh;
+}
+.header[data-moved='true'][data-variant='diagonal'] {
+  transform: var(--menu-dg);
+}
+.header[data-origin='drop'] {
+  transform-origin: 50% 0;
+}
+.header[data-moved='true'][data-variant='drop'] {
+  transform: var(--menu-drop);
+}
+@media (prefers-reduced-motion: reduce) {
+  .header[data-moved='true'] {
+    transform: none !important;
+    box-shadow: none;
+  }
+}
+.brand {
+  display: inline-flex;
+  align-items: center;
+  gap: 10px;
+  text-decoration: none;
+  font-weight: 800;
+  font-variation-settings: 'wdth' 80;
+  font-size: var(--t-lg);
+  letter-spacing: -0.01em;
+}
+.end {
+  display: flex;
+  align-items: center;
+  gap: var(--s-2);
+}
+/* The balance: a solid plate so the number reads at a glance. */
+.bal {
+  display: grid;
+  grid-template-columns: auto auto;
+  align-items: baseline;
+  column-gap: 8px;
+  padding: 6px 12px 7px;
+  border-radius: var(--r-1);
+  background: var(--strong);
+  color: var(--on-strong);
+  text-decoration: none;
+  transition: transform 0.35s var(--spring);
+}
+.bal:hover {
+  transform: translate(-2px, -2px);
+  box-shadow: var(--tile-shadow);
+}
+.balK {
+  grid-column: 1 / -1;
+  font: 500 10px / 1.1 var(--f-mono);
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  opacity: 0.8;
+}
+.balN {
+  font-weight: 800;
+  font-variation-settings: 'wdth' 80;
+  font-size: 20px;
+  line-height: 1;
+  font-variant-numeric: tabular-nums;
+}
+.balU {
+  font: 500 11px / 1 var(--f-mono);
+  opacity: 0.85;
+}
+.menuBtn {
+  position: relative;
+  height: 44px;
+  min-width: 84px;
+  padding: 0 16px;
+  border: 2px solid var(--fg);
+  border-radius: var(--r-1);
+  background: transparent;
+  color: var(--fg);
+  isolation: isolate;
+  font: 700 var(--t-sm) / 1 var(--f-sans);
+  cursor: pointer;
+  -webkit-tap-highlight-color: transparent;
+}
+/* The button's fill. In the morphing style this is the surface that becomes the panel. */
+.surface {
+  position: absolute;
+  inset: 0;
+  z-index: -1;
+  background: var(--surface);
+  transition: background-color 0.2s;
+}
+.menuBtn:hover .surface {
+  background: var(--surface-2);
+}
+/* Popping in and out when the bottom-bar style takes over the trigger (or hands it back). */
+.menuBtn[data-motion='in'] {
+  animation: btn-in 0.5s var(--spring) both;
+}
+.menuBtn[data-motion='out'] {
+  animation: btn-out 0.24s var(--ease-out) forwards;
+  pointer-events: none;
+}
+@keyframes btn-in {
+  from {
+    opacity: 0;
+    transform: scale(0.6);
+  }
+}
+@keyframes btn-out {
+  to {
+    opacity: 0;
+    transform: scale(0.6);
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  .menuBtn[data-motion] {
+    animation-duration: 0.01s;
+  }
+}
+.menuBtn:active .roll {
+  transform: scale(0.94);
+}
+.roll {
+  display: grid;
+  height: 1em;
+  overflow: hidden;
+  transition: transform 0.2s var(--ease-out);
+}
+.roll span {
+  display: block;
+  line-height: 1;
+  transition: transform 0.5s var(--spring);
+}
+.roll[data-open='true'] span {
+  transform: translateY(-100%);
+}
+@media (max-width: 520px) {
+  .word {
+    display: none;
+  }
+  /* Still read as part of the link's name, just not drawn. */
+  .balK {
+    position: absolute;
+    width: 1px;
+    height: 1px;
+    overflow: hidden;
+    clip: rect(0 0 0 0);
+    white-space: nowrap;
+  }
+  .balN {
+    font-size: 18px;
+  }
+}
+/* Touch: the logo and the balance are full 44px targets. */
+@media (pointer: coarse) {
+  .brand {
+    min-width: 44px;
+    min-height: 44px;
+  }
+  .bal {
+    min-height: 44px;
+    align-content: center;
+  }
+}

@@ -1,0 +1,39 @@
+/*
+ * Placeholder laid in small tiles, like an empty mosaic. A teal glint passes under the grout in
+ * steps, so the tiles light up one column at a time rather than a smooth sheen sliding across.
+ */
+.sk {
+  --t: 10px;
+  display: block;
+  background-color: var(--surface-2);
+  background-image:
+    linear-gradient(90deg, var(--bg) 2px, transparent 0), linear-gradient(var(--bg) 2px, transparent 0),
+    linear-gradient(
+      100deg,
+      transparent 38%,
+      color-mix(in srgb, var(--water) 45%, transparent) 50%,
+      transparent 62%
+    );
+  background-size:
+    var(--t) var(--t),
+    var(--t) var(--t),
+    300% 100%;
+  background-position:
+    0 0,
+    0 0,
+    100% 0;
+  animation: glint 1.8s steps(20) infinite;
+}
+@keyframes glint {
+  to {
+    background-position:
+      0 0,
+      0 0,
+      0 0;
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  .sk {
+    animation: none;
+  }
+}

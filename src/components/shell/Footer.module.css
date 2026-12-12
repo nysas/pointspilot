@@ -1,0 +1,61 @@
+.footer {
+  margin-top: var(--s-8);
+  content-visibility: auto;
+  contain-intrinsic-size: auto 360px;
+  padding: var(--s-6) 0 var(--s-5);
+  background: var(--ink);
+  color: #dcefe6;
+}
+:global([data-theme='dark']) .footer {
+  background: #021213;
+}
+.word {
+  padding: 0 var(--gut);
+}
+.word canvas {
+  width: 100%;
+  height: auto;
+}
+.row {
+  display: grid;
+  grid-template-columns: auto 1fr;
+  gap: var(--s-4) var(--s-6);
+  width: min(100%, var(--wrap));
+  margin: var(--s-5) auto 0;
+  padding: 0 var(--gut);
+  font-size: var(--t-sm);
+}
+.row nav {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--s-2) var(--s-4);
+}
+.row a {
+  color: #eef8f1;
+  text-underline-offset: 3px;
+}
+.row p {
+  color: #b6d6cd;
+}
+.fine {
+  grid-column: 1 / -1;
+  font: 400 var(--t-xs) / 1.5 var(--f-mono);
+}
+@media (max-width: 760px) {
+  .row {
+    grid-template-columns: 1fr;
+  }
+}
+/* Touch: footer links get 44px of height without changing the row's rhythm. */
+@media (pointer: coarse) {
+  .row nav {
+    gap: 0 var(--s-4);
+  }
+  .row nav a {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    min-width: 44px;
+    min-height: 44px;
+  }
+}

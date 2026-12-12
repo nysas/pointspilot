@@ -1,0 +1,559 @@
+/*
+ * Nine menu styles. Geometry shared with the page and header (which move for some styles) lives
+ * in custom properties on :root so Layout and Header read the same numbers.
+ * Stacking: under-page menus 1 · page 2 · scrim 29 · covering menus 30 · bottom bar 35 · header 40.
+ */
+:global(:root) {
+  --menu-ink: var(--ink);
+  --menu-pr-w: min(440px, calc(100vw - 112px));
+  --menu-drop-h: 68svh;
+  --menu-dg: translate(min(18vw, 120px), 62svh) rotate(-7deg) scale(0.84);
+  --menu-drop: translateY(var(--menu-drop-h)) scale(0.9);
+}
+:global(:root[data-theme='dark']) {
+  --menu-ink: #021213;
+}
+
+.slot,
+.host {
+  display: contents;
+}
+.side {
+  display: grid;
+  gap: var(--s-5);
+  align-content: start;
+  min-width: 0;
+}
+@media (max-width: 760px) {
+  .wideOnly {
+    display: none;
+  }
+}
+
+/* The Menu/Close word roll, shared with the header button. */
+.roll {
+  display: grid;
+  height: 1em;
+  overflow: hidden;
+}
+.roll span {
+  display: block;
+  line-height: 1;
+  transition: transform 0.5s var(--spring);
+}
+.roll[data-open='true'] span {
+  transform: translateY(-100%);
+}
+
+/* ── 1 · Morphing panel ──────────────────────────────────────────── */
+.morph {
+  position: fixed;
+  top: 12px;
+  right: calc(var(--gut) + var(--menu-sbw, 0px));
+  z-index: 30;
+  width: min(960px, calc(100vw - var(--gut) * 2));
+  max-height: calc(100dvh - 24px);
+  overflow: auto;
+  overscroll-behavior: contain;
+  background: var(--surface);
+  border: 1px solid var(--line-2);
+  box-shadow: 0 30px 80px -20px rgba(11, 50, 48, 0.35);
+}
+.morphInner {
+  display: grid;
+  grid-template-columns: minmax(0, 1.15fr) minmax(0, 1fr);
+  gap: var(--s-5) 40px;
+  padding: calc(var(--header-h) + 12px) 32px 24px;
+}
+
+/* ── 2 · Top bar ─────────────────────────────────────────────────── */
+.top {
+  position: fixed;
+  inset: 0 0 auto;
+  z-index: 30;
+  max-height: 100dvh;
+  overflow: hidden;
+  background: var(--chrome);
+  backdrop-filter: blur(10px) saturate(1.2);
+  border-bottom: 1px solid var(--line);
+  transition:
+    background-color 0.35s,
+    box-shadow 0.5s,
+    opacity 0.3s;
+}
+.top[data-shown='true'] {
+  background: color-mix(in srgb, var(--surface) 96%, transparent);
+  box-shadow: 0 40px 60px -40px rgba(11, 50, 48, 0.45);
+}
+.top[data-leaving='true'] {
+  opacity: 0;
+  transition-delay: 0.25s;
+}
+.topScrim {
+  background: rgba(11, 50, 48, 0.22);
+}
+.topInner {
+  display: grid;
+  grid-template-columns: minmax(0, 1.2fr) minmax(0, 1fr);
+  gap: var(--s-5) 48px;
+  width: min(100%, var(--wrap));
+  max-height: 100dvh;
+  margin: 0 auto;
+  padding: calc(var(--header-h) + 20px) var(--gut) 28px;
+  overflow-y: auto;
+  overscroll-behavior: contain;
+}
+.topInner canvas {
+  max-height: 300px;
+}
+
+/* ── 3 · Layered drawer ──────────────────────────────────────────── */
+.lay {
+  position: fixed;
+  inset: 0;
+  z-index: 30;
+  pointer-events: none;
+}
+.lay[data-open='true'] {
+  pointer-events: auto;
+}
+.sheet {
+  position: absolute;
+  inset: 0;
+  transform: translateY(-101%);
+  transition: transform 0.85s var(--ease-inout);
+}
+.sheetA {
+  background: var(--deep);
+  transition-delay: 0.18s;
+}
+.sheetB {
+  background: var(--orange);
+  transition-delay: 0.09s;
+}
+.sheetC {
+  background: var(--surface);
+  overflow: auto;
+  overscroll-behavior: contain;
+  transition-delay: 0s;
+}
+.lay[data-open='true'] .sheet {
+  transform: none;
+}
+.lay[data-open='true'] .sheetA {
+  transition-delay: 0s;
+}
+.lay[data-open='true'] .sheetB {
+  transition-delay: 0.1s;
+}
+.lay[data-open='true'] .sheetC {
+  transition-delay: 0.2s;
+}
+.layInner {
+  display: grid;
+  grid-template-columns: minmax(0, 1.2fr) minmax(0, 1fr);
+  gap: var(--s-6) var(--s-8);
+  width: min(100%, var(--wrap));
+  min-height: 100%;
+  margin: 0 auto;
+  padding: calc(var(--header-h) + var(--s-6)) var(--gut) var(--s-6);
+  align-content: center;
+}
+
+/* ── Menus that live under the page ──────────────────────────────── */
+.under {
+  position: fixed;
+  z-index: 1;
+  visibility: hidden;
+  overflow-x: hidden;
+  overflow-y: auto;
+  overscroll-behavior: contain;
+  transition: visibility 0s linear 0.95s;
+}
+.under[data-open='true'] {
+  visibility: visible;
+  transition-delay: 0s;
+}
+
+/* ── 4 · Right push ──────────────────────────────────────────────── */
+.pr {
+  top: 0;
+  right: 0;
+  bottom: 0;
+  width: var(--menu-pr-w);
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  gap: var(--s-5);
+  padding: calc(var(--header-h) + 20px) 32px 28px;
+  background: var(--menu-ink);
+  --menu-size: clamp(38px, 4vw, 54px);
+}
+
+/* ── 5 · Bottom bar ──────────────────────────────────────────────── */
+.bm {
+  position: fixed;
+  left: 0;
+  right: 0;
+  bottom: max(14px, env(safe-area-inset-bottom));
+  z-index: 35;
+  margin-inline: auto;
+  display: flex;
+  flex-direction: column-reverse;
+  max-height: min(640px, calc(100dvh - var(--header-h) - 28px));
+  overflow: hidden;
+  border-radius: var(--r-2);
+  background: var(--menu-ink);
+  box-shadow:
+    0 18px 50px -10px rgba(11, 50, 48, 0.45),
+    0 0 0 1px rgba(238, 248, 241, 0.06);
+}
+.bmScrim {
+  background: rgba(11, 50, 48, 0.3);
+}
+.bmBar {
+  flex: none;
+  height: 56px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--s-4);
+  width: 100%;
+  padding: 0 20px;
+  border: 0;
+  background: none;
+  color: var(--fg);
+  font: 700 15px / 1 var(--f-sans);
+  cursor: pointer;
+  -webkit-tap-highlight-color: transparent;
+}
+.bmBar:focus-visible {
+  outline-offset: -4px;
+}
+.bmHere {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  font: 500 var(--t-xs) / 1 var(--f-mono);
+  color: var(--muted);
+}
+.bmHere::before {
+  content: '';
+  width: 8px;
+  height: 8px;
+  background: var(--accent-fill);
+}
+.bmInner {
+  flex: 1;
+  min-height: 0;
+  overflow-y: auto;
+  overscroll-behavior: contain;
+  display: grid;
+  grid-template-columns: minmax(0, 1.2fr) minmax(0, 1fr);
+  gap: 20px 32px;
+  padding: 26px 24px 18px;
+  border-bottom: 1px solid var(--line);
+  --menu-size: clamp(34px, 4.4vw, 52px);
+}
+
+/* ── 6 · Serif drawer ────────────────────────────────────────────── */
+.sd {
+  position: fixed;
+  inset: 0;
+  z-index: 30;
+  pointer-events: none;
+  clip-path: circle(0px at var(--menu-ox, calc(100% - 60px)) var(--menu-oy, 32px));
+  transition: clip-path 0.8s var(--ease-inout);
+}
+.sd[data-open='true'] {
+  clip-path: circle(150vmax at var(--menu-ox, calc(100% - 60px)) var(--menu-oy, 32px));
+}
+.sdPanel {
+  position: absolute;
+  top: 0;
+  right: 0;
+  bottom: 0;
+  width: min(580px, 100vw);
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  gap: var(--s-5);
+  padding: calc(var(--header-h) + 28px) 40px 32px;
+  overflow-y: auto;
+  overscroll-behavior: contain;
+  background: var(--rust);
+  pointer-events: auto;
+  --muted: rgba(245, 241, 230, 0.8);
+  --accent: var(--cream);
+  --accent-fill: var(--gold);
+  --line-2: rgba(245, 241, 230, 0.3);
+}
+
+/* ── 7 · Diagonal ────────────────────────────────────────────────── */
+.dg {
+  inset: 0;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  gap: var(--s-5);
+  padding: calc(var(--header-h) + 8px) var(--gut) 24px;
+  background: var(--deep);
+  overflow: hidden;
+  --muted: rgba(238, 248, 241, 0.78);
+}
+.dgLinks li {
+  overflow: visible;
+  transform: translate(-16vw, -28vh) rotate(-7deg);
+  transform-origin: 0 0;
+  transition: transform 0.95s var(--ease-inout);
+  transition-delay: calc((3 - var(--i)) * 30ms);
+}
+.dg[data-open='true'] .dgLinks li {
+  transform: translate(calc(var(--i) * 1.4vw), 0) rotate(-7deg);
+  transition-delay: calc(var(--i) * 50ms + 80ms);
+}
+/* The controls take the empty top-right corner, clear of the tipped page. */
+.dgMeta {
+  position: absolute;
+  top: calc(var(--header-h) + 24px);
+  right: var(--gut);
+  width: min(40vw, 520px);
+}
+
+/* ── 8 · Page drop ───────────────────────────────────────────────── */
+.pd {
+  inset: 0 0 auto;
+  height: var(--menu-drop-h);
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  gap: var(--s-4);
+  padding: 24px var(--gut) 20px;
+  background-color: var(--menu-ink);
+  background-image:
+    linear-gradient(rgba(144, 213, 202, 0.06) 1px, transparent 1px),
+    linear-gradient(90deg, rgba(144, 213, 202, 0.06) 1px, transparent 1px);
+  background-size: var(--tile) var(--tile);
+}
+.pdNav {
+  flex: 1;
+  min-height: 0;
+  display: flex;
+}
+.pdPages {
+  flex: 1;
+  min-height: 0;
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 14px;
+}
+.pdPages li {
+  min-height: 0;
+  transform: translateY(-40px) scale(0.96);
+  transition: transform 0.8s var(--ease-inout);
+  transition-delay: calc(var(--i) * 30ms);
+}
+.pd[data-open='true'] .pdPages li {
+  transform: none;
+  transition: transform 0.9s var(--spring);
+  transition-delay: calc(var(--i) * 60ms + 160ms);
+}
+.pdPage {
+  height: 100%;
+  display: grid;
+  grid-template-rows: minmax(0, 1fr) auto auto;
+  gap: 6px;
+  padding: 10px;
+  border: 1px solid var(--line-2);
+  color: var(--fg);
+  text-decoration: none;
+  transition:
+    transform 0.4s var(--spring),
+    border-color 0.2s;
+}
+.pdPage canvas {
+  display: block;
+  width: 100%;
+  height: 100%;
+  min-height: 0;
+}
+.pdPage:hover,
+.pdPage:focus-visible {
+  transform: translateY(-6px);
+  border-color: var(--gold);
+}
+.pdPage[aria-current='page'] {
+  border-color: var(--accent-fill);
+}
+.pdPage b {
+  font-weight: 800;
+  font-variation-settings: 'wdth' 72;
+  font-size: clamp(22px, 2vw, 30px);
+  line-height: 1;
+}
+.pdPage span {
+  font: 400 11px / 1.4 var(--f-mono);
+  color: var(--muted);
+}
+.pdPage[aria-current='page'] b {
+  color: var(--accent);
+}
+
+/* ── 9 · Push down ───────────────────────────────────────────────── */
+.pdn {
+  inset: 0 0 auto;
+  max-height: calc(100dvh - 120px);
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  gap: 28px;
+  min-height: min(380px, 56svh);
+  padding: 28px var(--gut) 22px;
+  background: var(--menu-ink);
+  --menu-size: clamp(40px, 6vw, 84px);
+}
+.pdnLinks ul {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px 20px;
+}
+/* Room for the hover shift, so a line never clips at the end of its row. */
+.pdnLinks a {
+  padding-right: calc(var(--size) * 0.8 + 8px);
+}
+
+/* Drop: a small tag on the page you are on. */
+.pdPage .here {
+  position: absolute;
+  top: 8px;
+  left: 8px;
+  padding: 4px 6px 3px;
+  background: var(--accent-fill);
+  color: var(--ink);
+  font: 600 10px / 1 var(--f-mono);
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+}
+.pdPage {
+  position: relative;
+}
+
+/* ── Phones ──────────────────────────────────────────────────────── */
+@media (max-width: 760px) {
+  .morphInner,
+  .topInner,
+  .layInner,
+  .bmInner {
+    grid-template-columns: minmax(0, 1fr);
+    align-content: start;
+  }
+  .morphInner {
+    padding: calc(var(--header-h) + 4px) 20px 20px;
+  }
+  .bmInner {
+    padding: 22px 18px 14px;
+  }
+  .pr {
+    padding: calc(var(--header-h) + 12px) 20px 24px;
+  }
+  .sdPanel {
+    padding: calc(var(--header-h) + 20px) 24px 24px;
+  }
+  .pd {
+    padding: 20px 0 18px;
+  }
+  .pd > :last-child {
+    margin-inline: var(--gut);
+  }
+  .pdPages {
+    display: flex;
+    overflow-x: auto;
+    overscroll-behavior-x: contain;
+    scroll-snap-type: x mandatory;
+    scroll-padding-inline: var(--gut);
+    padding-inline: var(--gut);
+    scrollbar-width: none;
+  }
+  .pdPages li {
+    flex: 0 0 62vw;
+    scroll-snap-align: start;
+  }
+  .dg {
+    justify-content: flex-start;
+    --menu-size: clamp(34px, 9vw, 40px);
+  }
+  .dgMeta {
+    position: static;
+    width: auto;
+  }
+}
+
+/* Phones: tip the page further down so the links and controls stay clear of it. */
+@media (max-width: 760px) {
+  :global(:root) {
+    --menu-dg: translate(18vw, 77svh) rotate(-7deg) scale(0.84);
+  }
+}
+
+/* Short landscape screens (phones on their side): smaller links, and the moved page travels
+   further so the menu has the screen. Every under-page menu can scroll if it still runs long. */
+@media (max-height: 520px) and (orientation: landscape) {
+  :global(:root) {
+    --menu-dg: translate(min(18vw, 120px), 84svh) rotate(-7deg) scale(0.84);
+    --menu-drop-h: 76svh;
+  }
+  .dg {
+    overflow-y: auto;
+    --menu-size: clamp(26px, 8svh, 34px);
+  }
+  .pdn,
+  .pr,
+  .bmInner {
+    --menu-size: clamp(28px, 8.5svh, 40px);
+  }
+  .morphInner,
+  .topInner,
+  .layInner {
+    padding-top: calc(var(--header-h) + 8px);
+    --menu-size: clamp(28px, 8.5svh, 40px);
+  }
+}
+
+/* ── Reduced motion: no travel, just quick fades ─────────────────── */
+@media (prefers-reduced-motion: reduce) {
+  .sheet,
+  .sd {
+    transform: none;
+    clip-path: none;
+    opacity: 0;
+    transition: opacity 0.2s linear !important;
+  }
+  .sheetA,
+  .sheetB {
+    display: none;
+  }
+  .lay[data-open='true'] .sheet,
+  .sd[data-open='true'] {
+    opacity: 1;
+  }
+  /* Under-page styles sit over the page instead, since the page doesn't move. */
+  .under {
+    z-index: 31;
+    opacity: 0;
+    transition:
+      opacity 0.2s linear,
+      visibility 0s linear 0.2s !important;
+  }
+  .under[data-open='true'] {
+    opacity: 1;
+    transition:
+      opacity 0.2s linear,
+      visibility 0s !important;
+  }
+  .dgLinks li {
+    transform: rotate(-7deg) !important;
+  }
+  .pdPages li {
+    transform: none !important;
+  }
+}

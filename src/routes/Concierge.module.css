@@ -1,0 +1,324 @@
+/* The concierge page: the pond behind, the chat column (header, context strip, conversation, composer) and the grid that holds the side column. */
+.page {
+  position: relative;
+}
+/* The pond sits behind the whole page; a veil keeps the chat column readable. */
+.pond {
+  position: fixed;
+  inset: 0;
+  z-index: 0;
+}
+.veil {
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(90deg, var(--bg) 0 min(820px, 64vw), transparent min(1080px, 84vw));
+  opacity: 0.94;
+}
+.layout {
+  position: relative;
+  z-index: 1;
+  display: grid;
+  grid-template-columns: minmax(0, 780px) 270px;
+  /* One row that never grows with its content: the conversation scrolls inside its own pane. */
+  grid-template-rows: minmax(0, 1fr);
+  justify-content: space-between;
+  gap: 4vw;
+  width: min(100%, var(--wrap));
+  margin: 0 auto;
+  padding: var(--s-4) max(var(--gut), env(safe-area-inset-right)) max(var(--s-3), env(safe-area-inset-bottom))
+    max(var(--gut), env(safe-area-inset-left));
+  /* Fixed height, so the page itself never scrolls. --chat-vh follows the visual viewport while the
+     on-screen keyboard is up (see useKeyboardViewport), so the composer stays above it. */
+  height: calc(100vh - var(--header-h));
+  height: calc(var(--chat-vh, 100dvh) - var(--header-h));
+}
+
+/* ── Chat column ─────────────────────────────────────────────── */
+/* Rows are pinned: the context strip is optional, and without it the composer must not take the 1fr row. */
+.chat {
+  position: relative;
+  display: grid;
+  grid-template-rows: auto auto minmax(0, 1fr) auto;
+  grid-template-columns: minmax(0, 1fr);
+  min-height: 0;
+  min-width: 0;
+}
+.head {
+  grid-row: 1;
+}
+.ctx {
+  grid-row: 2;
+}
+.list {
+  grid-row: 3;
+}
+.foot {
+  grid-row: 4;
+}
+.head {
+  display: flex;
+  align-items: center;
+  gap: var(--s-3);
+  padding-bottom: var(--s-3);
+  border-bottom: 1px solid var(--line-2);
+}
+.mark {
+  display: flex;
+  flex: none;
+}
+.who {
+  display: grid;
+  min-width: 0;
+  line-height: 1.2;
+}
+.who h1 {
+  font-size: var(--t-lg);
+  font-weight: 750;
+  font-variation-settings: 'wdth' 125;
+  letter-spacing: 0;
+}
+.who span {
+  font: 400 12px / 1.4 var(--f-mono);
+  color: var(--muted);
+  /* "Working on it" and drill names stay on one line; the header never grows taller. */
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+.tools {
+  flex: none;
+  margin-left: auto;
+  display: flex;
+  gap: var(--s-4);
+}
+.tool {
+  min-height: 32px;
+  white-space: nowrap;
+  padding: 0;
+  border: 0;
+  background: linear-gradient(currentColor, currentColor) no-repeat 0 calc(100% - 4px) / 0 1.5px;
+  color: var(--muted);
+  font: 600 13px / 1 var(--f-sans);
+  cursor: pointer;
+  transition:
+    background-size 0.3s var(--ease-out),
+    color 0.2s;
+}
+.tool:hover,
+.tool.on {
+  color: var(--fg);
+  background-size: 100% 1.5px;
+}
+.tool:disabled {
+  opacity: 0.4;
+  cursor: default;
+  background-size: 0 1.5px;
+}
+
+.ctx {
+  display: flex;
+  align-items: center;
+  gap: var(--s-2);
+  margin-top: var(--s-3);
+  padding: 4px 4px 4px 4px;
+  border: 1px solid var(--line-2);
+  background: var(--surface);
+  font-size: var(--t-sm);
+  animation: drop-in 0.5s var(--spring) both;
+}
+.ctx img {
+  width: 40px;
+  height: 30px;
+}
+.ctx a {
+  font-weight: 700;
+  color: var(--fg);
+}
+.ctx button {
+  display: grid;
+  place-items: center;
+  width: 32px;
+  height: 32px;
+  margin-left: auto;
+  border: 0;
+  background: none;
+  color: var(--muted);
+  cursor: pointer;
+}
+.ctx button:hover {
+  color: var(--accent);
+}
+.ctx svg {
+  width: 10px;
+  height: 10px;
+  fill: currentColor;
+}
+@keyframes drop-in {
+  from {
+    transform: translateY(-8px);
+    opacity: 0;
+  }
+}
+
+.list {
+  /* Positioned, so absolutely placed descendants (screen-reader-only labels, table captions) are
+     clipped and scrolled by this pane instead of stretching the page past the viewport. */
+  position: relative;
+  overflow-x: hidden;
+  overflow-y: auto;
+  min-height: 0;
+  padding: var(--s-5) 4px var(--s-5) 0;
+  overscroll-behavior: contain;
+  scrollbar-width: thin;
+  /* Content scrolled past either edge fades out instead of being sliced mid-line. */
+  mask-image: linear-gradient(transparent, #000 var(--s-4), #000 calc(100% - var(--s-4)), transparent);
+}
+.msgs {
+  display: grid;
+  gap: 22px;
+}
+/* Floats just above the composer (and memory chips), whatever their height. */
+.jump {
+  position: absolute;
+  bottom: calc(100% + 12px);
+  left: 50%;
+  z-index: 2;
+  padding: 8px 14px;
+  border: 0;
+  background: var(--ink);
+  color: var(--mint);
+  font: 600 13px / 1 var(--f-sans);
+  box-shadow: 4px 4px 0 rgba(11, 50, 48, 0.2);
+  transform: translateX(-50%);
+  cursor: pointer;
+  animation: jump-in 0.4s var(--spring) backwards;
+  transition:
+    transform 0.3s var(--spring),
+    box-shadow 0.2s;
+}
+@keyframes jump-in {
+  from {
+    transform: translate(-50%, 8px);
+    opacity: 0;
+  }
+}
+.jump:hover {
+  transform: translate(calc(-50% - 2px), -2px);
+  box-shadow: 6px 6px 0 rgba(11, 50, 48, 0.22);
+}
+.jump:active {
+  transform: translateX(-50%);
+  box-shadow: none;
+}
+:global(:root[data-theme='dark']) .jump {
+  background: var(--strong);
+  color: var(--on-strong);
+}
+.foot {
+  position: relative;
+  display: grid;
+  gap: var(--s-2);
+}
+.memory {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 6px;
+  font: 500 12px / 1.3 var(--f-mono);
+  color: var(--muted);
+}
+.memory ul {
+  display: contents;
+}
+.memory li {
+  padding: 4px 8px;
+  background: var(--surface-2);
+  border: 1px solid var(--line);
+  color: var(--fg);
+  animation: drop-in 0.45s var(--spring) both;
+}
+
+@media (max-width: 760px), (pointer: coarse) {
+  .tool {
+    min-height: 44px;
+  }
+  .jump {
+    min-height: 44px;
+    padding: 0 18px;
+  }
+  .ctx button {
+    width: 44px;
+    height: 44px;
+  }
+}
+/* Small phones: the site header already shows the mark, so the chat header drops it to keep one line. */
+@media (max-width: 380px) {
+  .mark {
+    display: none;
+  }
+  .tools {
+    gap: var(--s-3);
+  }
+}
+/* Short screens (phones in landscape): a compact chat header, so the conversation keeps the room. */
+@media (max-height: 520px) {
+  .layout {
+    padding-top: var(--s-1);
+    padding-bottom: max(var(--s-2), env(safe-area-inset-bottom));
+  }
+  .head {
+    padding-bottom: var(--s-1);
+  }
+  .who {
+    display: flex;
+    align-items: baseline;
+    gap: var(--s-2);
+  }
+  .who h1 {
+    font-size: var(--t-md);
+  }
+  .tool {
+    min-height: 44px;
+  }
+  .ctx {
+    margin-top: var(--s-2);
+  }
+  .list {
+    padding-block: var(--s-3);
+  }
+}
+/* Narrow: the chips stay on one line and scroll sideways, so they never push the conversation up. */
+@media (max-width: 760px) {
+  .memory {
+    flex-wrap: nowrap;
+    overflow-x: auto;
+    white-space: nowrap;
+    scrollbar-width: none;
+    overscroll-behavior-x: contain;
+    mask-image: linear-gradient(90deg, #000 calc(100% - 24px), transparent);
+    padding-right: 24px;
+  }
+  .memory > span {
+    flex: none;
+  }
+  .memory li {
+    flex: none;
+  }
+}
+@media (max-width: 980px) {
+  .layout {
+    grid-template-columns: 1fr;
+    padding-top: var(--s-2);
+  }
+  .veil {
+    background: var(--bg);
+    opacity: 0.9;
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  .ctx,
+  .memory li,
+  .jump {
+    animation: none;
+  }
+}

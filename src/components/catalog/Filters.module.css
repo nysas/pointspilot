@@ -1,0 +1,717 @@
+/* Frosted glass over the grid: see-through enough that tiles scroll by underneath. */
+.bar {
+  position: sticky;
+  top: var(--header-h);
+  z-index: 8;
+  background: color-mix(in srgb, var(--bg) 72%, transparent);
+  backdrop-filter: saturate(1.4) blur(12px);
+  -webkit-backdrop-filter: saturate(1.4) blur(12px);
+  border-block: 1px solid var(--line-2);
+  transition:
+    box-shadow 0.3s var(--ease-out),
+    background-color 0.3s;
+}
+/* Where the bar sticks, the page's focus scrolling leaves room for it as well as the header. */
+@media (min-width: 761px) and (min-height: 501px) {
+  :global(html):has(.bar) {
+    scroll-padding-top: calc(var(--header-h) + 190px);
+  }
+}
+.stuck {
+  background: color-mix(in srgb, var(--bg) 80%, transparent);
+  box-shadow: 0 14px 24px -20px rgba(11, 50, 48, 0.45);
+}
+.sentinel {
+  height: 0;
+}
+.inner {
+  display: grid;
+  grid-template-columns: minmax(220px, 320px) 1fr;
+  grid-template-areas: 'search cats' 'row row';
+  gap: 12px 28px;
+  width: min(100%, var(--wrap));
+  margin: 0 auto;
+  padding: 14px var(--gut);
+}
+.search {
+  grid-area: search;
+  position: relative;
+}
+/* Keyboard hint: press "/" to search. Hidden on touch screens and while the box has focus. */
+.kbd {
+  position: absolute;
+  top: 50%;
+  right: 10px;
+  display: grid;
+  place-items: center;
+  width: 22px;
+  height: 22px;
+  margin-top: -11px;
+  border: 1.5px solid var(--line-2);
+  box-shadow: 2px 2px 0 var(--line-2);
+  color: var(--muted);
+  font: 600 12px / 1 var(--f-mono);
+  pointer-events: none;
+  transition: opacity 0.2s;
+}
+.search:focus-within .kbd {
+  opacity: 0;
+}
+@media (hover: none) {
+  .kbd {
+    display: none;
+  }
+}
+.search input {
+  width: 100%;
+  height: 44px;
+  padding: 0 40px 0 12px;
+  border: 1.5px solid var(--fg);
+  border-radius: 0;
+  background: var(--surface);
+  color: var(--fg);
+  font-size: var(--t-md);
+}
+.search input {
+  transition:
+    border-color 0.2s,
+    box-shadow 0.3s var(--spring);
+}
+.search input:hover {
+  box-shadow: 3px 3px 0 var(--line-2);
+}
+.search input:focus-visible {
+  outline: 2px solid var(--focus);
+  outline-offset: 2px;
+  box-shadow: 4px 4px 0 var(--line-2);
+}
+.cats {
+  grid-area: cats;
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 4px 18px;
+}
+.cat {
+  min-height: 36px;
+  padding: 4px 0;
+  border: 0;
+  background: linear-gradient(var(--orange), var(--orange)) no-repeat 0 calc(100% - 2px) / 0 3px;
+  color: var(--muted);
+  font: 600 14px / 1.2 var(--f-sans);
+  cursor: pointer;
+  transition:
+    background-size 0.3s steps(4, end),
+    color 0.2s;
+}
+.cat span {
+  font: 500 11px / 1 var(--f-mono);
+}
+/* Hover previews one step of the underline; selecting lays the rest in four steps. */
+.cat:hover {
+  color: var(--fg);
+  background-size: 25% 3px;
+}
+.cat:active {
+  transform: translateY(1px);
+}
+.cat[aria-pressed='true'] {
+  color: var(--fg);
+  background-size: 100% 3px;
+}
+.row {
+  grid-area: row;
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 12px 28px;
+}
+/* ── Points: presets, exact inputs and the tile slider ── */
+.points,
+.arrives {
+  display: grid;
+  gap: 8px;
+}
+.pointsHead {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 8px 12px;
+}
+.kicker {
+  font: 600 11px / 1 var(--f-mono);
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+  color: var(--muted);
+}
+.arrives .kicker {
+  line-height: 18px;
+}
+.chips {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+}
+/* Square tiles: hollow when off, ink with an orange corner tile when on. */
+.chip {
+  position: relative;
+  min-height: 32px;
+  padding: 0 10px;
+  border: 1.5px solid var(--line-2);
+  border-radius: 0;
+  background: var(--surface);
+  color: var(--fg);
+  font: 600 12px / 1 var(--f-mono);
+  cursor: pointer;
+  transition:
+    background-color 0.25s steps(3),
+    border-color 0.2s,
+    color 0.25s steps(3),
+    box-shadow 0.3s var(--spring);
+}
+.chip:hover {
+  border-color: var(--fg);
+  box-shadow: 2px 2px 0 var(--line-2);
+}
+.chip:active {
+  transform: translateY(1px);
+}
+.chip:focus-visible {
+  outline: 2px solid var(--focus);
+  outline-offset: 2px;
+}
+.chip[aria-pressed='true'] {
+  background: var(--strong);
+  border-color: var(--strong);
+  color: var(--on-strong);
+}
+.chip[aria-pressed='true']::after {
+  content: '';
+  position: absolute;
+  top: -1.5px;
+  right: -1.5px;
+  width: 7px;
+  height: 7px;
+  background: var(--orange);
+}
+.dateChip {
+  display: inline-grid;
+  justify-items: start;
+  align-content: center;
+  gap: 2px;
+  min-height: 40px;
+  padding: 4px 10px;
+}
+.dateChip b {
+  font: 700 12px / 1 var(--f-sans);
+}
+.dateChip small {
+  font: 500 10px / 1 var(--f-mono);
+  letter-spacing: 0.04em;
+  text-transform: uppercase;
+  opacity: 0.8;
+}
+.range {
+  display: grid;
+  grid-template-columns: auto minmax(180px, 300px);
+  align-items: center;
+  gap: 14px;
+}
+.exact {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  color: var(--muted);
+  font: 500 12px / 1 var(--f-mono);
+}
+.exactField {
+  display: inline-flex;
+  align-items: center;
+  border: 1.5px solid var(--line-2);
+  background: var(--surface);
+  transition:
+    border-color 0.2s,
+    box-shadow 0.3s var(--spring);
+}
+.exactField:hover {
+  border-color: var(--fg);
+}
+.exactField:focus-within {
+  border-color: var(--fg);
+  box-shadow: 3px 3px 0 var(--line-2);
+}
+.exactField span {
+  padding: 0 6px;
+  border-right: 1px solid var(--line);
+  font: 600 10px / 32px var(--f-mono);
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+  color: var(--muted);
+}
+.exactField input {
+  width: 8.5ch;
+  height: 32px;
+  padding: 0 6px;
+  border: 0;
+  background: transparent;
+  color: var(--fg);
+  font: 600 13px / 1 var(--f-mono);
+  font-variant-numeric: tabular-nums;
+}
+.exactField input:focus-visible {
+  outline: none;
+}
+.exactField input[aria-invalid='true'] {
+  color: var(--bad);
+}
+.track {
+  position: relative;
+  height: 28px;
+}
+.tiles {
+  position: absolute;
+  inset: 3px 0;
+  display: grid;
+  grid-template-columns: repeat(24, 1fr);
+  gap: 2px;
+}
+/* Tiles outside the range sit low; tiles inside rise to full height as a thumb sweeps over them. */
+.tiles i {
+  background: var(--line-2);
+  transform: scaleY(0.45);
+  transition:
+    transform 0.35s var(--spring),
+    background-color 0.15s steps(1);
+}
+.tiles i.on {
+  background: var(--teal);
+  transform: none;
+}
+.tiles i.on:nth-child(3n) {
+  background: var(--water-2);
+}
+.track input {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  margin: 0;
+  appearance: none;
+  background: transparent;
+  pointer-events: none;
+}
+.track input::-webkit-slider-runnable-track {
+  height: 28px;
+  background: transparent;
+}
+.track input::-webkit-slider-thumb {
+  appearance: none;
+  width: 12px;
+  height: 28px;
+  background: var(--strong);
+  border: 2px solid var(--bg);
+  box-shadow: 2px 2px 0 var(--line-2);
+  pointer-events: auto;
+  cursor: grab;
+  transition:
+    background-color 0.15s,
+    transform 0.3s var(--spring);
+}
+.track input::-moz-range-thumb {
+  width: 10px;
+  height: 26px;
+  border-radius: 0;
+  background: var(--strong);
+  border: 2px solid var(--bg);
+  box-shadow: 2px 2px 0 var(--line-2);
+  pointer-events: auto;
+  cursor: grab;
+}
+.track input::-moz-range-track {
+  background: transparent;
+}
+.track input:hover::-webkit-slider-thumb {
+  background: var(--accent);
+}
+.track input:hover::-moz-range-thumb {
+  background: var(--accent);
+}
+.track input:active::-webkit-slider-thumb {
+  background: var(--accent);
+  cursor: grabbing;
+  transform: scaleY(1.15);
+}
+.track input:active::-moz-range-thumb {
+  background: var(--accent);
+  cursor: grabbing;
+}
+/* The ring goes on the thumb being moved, not round the whole track. */
+.track input:focus-visible {
+  outline: none;
+}
+.track input:focus-visible::-webkit-slider-thumb {
+  outline: 3px solid var(--focus);
+  outline-offset: 2px;
+}
+.track input:focus-visible::-moz-range-thumb {
+  outline: 3px solid var(--focus);
+  outline-offset: 2px;
+}
+.toggle {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  min-height: 36px;
+  padding: 0 12px;
+  border: 1.5px solid var(--line-2);
+  background: transparent;
+  color: var(--fg);
+  font: 600 13px / 1 var(--f-sans);
+  cursor: pointer;
+  transition:
+    background-color 0.3s steps(3),
+    border-color 0.2s,
+    color 0.3s steps(3);
+}
+/* A small check tile: hollow when off, orange when on. */
+.toggle::before {
+  content: '';
+  width: 9px;
+  height: 9px;
+  border: 1.5px solid currentColor;
+  transition:
+    background-color 0.2s steps(2),
+    transform 0.4s var(--spring);
+}
+.toggle:hover {
+  border-color: var(--fg);
+}
+.toggle:active {
+  transform: translateY(1px);
+}
+.toggle.on {
+  background: var(--strong);
+  border-color: var(--strong);
+  color: var(--on-strong);
+}
+.toggle.on::before {
+  border-color: var(--orange);
+  background: var(--orange);
+  transform: rotate(90deg);
+}
+.sort {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  margin-left: auto;
+  font: 600 11px / 1 var(--f-mono);
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+  color: var(--muted);
+}
+.sort select:hover {
+  border-color: var(--fg);
+}
+.sort select {
+  cursor: pointer;
+  transition: border-color 0.2s;
+  height: 36px;
+  padding: 0 8px;
+  border: 1.5px solid var(--line-2);
+  border-radius: 0;
+  background: var(--surface);
+  color: var(--fg);
+  font: 600 13px / 1 var(--f-sans);
+  letter-spacing: 0;
+  text-transform: none;
+}
+.clear {
+  min-height: 36px;
+  padding: 0;
+  border: 0;
+  color: var(--accent);
+  font: 600 13px / 1 var(--f-sans);
+  cursor: pointer;
+  animation: clear-in 0.4s var(--spring) both;
+}
+@keyframes clear-in {
+  from {
+    transform: translateX(-8px);
+    opacity: 0;
+  }
+}
+/* Phones, and phones on their side: kept in step with PHONE in Filters.tsx. */
+@media (max-width: 760px), (max-height: 500px) {
+  .bar {
+    position: static;
+  }
+  /* Search and the "Filters" button share the first row; categories scroll beneath. */
+  .inner {
+    grid-template-columns: minmax(0, 1fr) auto;
+    grid-template-areas: 'search btn' 'cats cats';
+    gap: 10px;
+    padding-block: 12px;
+  }
+  /* An intentional scroller: it bleeds to the screen edges, fades at both ends and snaps. */
+  .cats {
+    flex-wrap: nowrap;
+    gap: 4px 20px;
+    margin-inline: calc(-1 * var(--gut));
+    padding-inline: var(--gut);
+    overflow-x: auto;
+    overscroll-behavior-x: contain;
+    scroll-snap-type: x proximity;
+    scroll-padding-inline: var(--gut);
+    scrollbar-width: none;
+    mask-image: linear-gradient(
+      90deg,
+      transparent,
+      #000 var(--gut),
+      #000 calc(100% - var(--gut) - 12px),
+      transparent
+    );
+  }
+  .cats::-webkit-scrollbar {
+    display: none;
+  }
+  .cat {
+    flex: none;
+    min-width: 44px;
+    min-height: 44px;
+    white-space: nowrap;
+    scroll-snap-align: start;
+  }
+  .stuck {
+    box-shadow: none;
+  }
+}
+/* Touch: every control in the bar and the sheet is at least 44px. */
+@media (pointer: coarse) {
+  .cat {
+    min-width: 44px;
+  }
+  .chip,
+  .dateChip,
+  .toggle,
+  .sort select,
+  .clear,
+  .cat {
+    min-height: 44px;
+  }
+  .sort select {
+    height: 44px;
+  }
+  .exactField input,
+  .exactField span {
+    height: 44px;
+    line-height: 44px;
+  }
+  .track {
+    height: 44px;
+  }
+  .tiles {
+    inset: 11px 0;
+  }
+  .track input::-webkit-slider-runnable-track {
+    height: 44px;
+  }
+  .track input::-webkit-slider-thumb {
+    width: 20px;
+    height: 44px;
+  }
+  .track input::-moz-range-thumb {
+    width: 18px;
+    height: 42px;
+  }
+}
+
+/* ── Phones: the "Filters" button and its sheet ── */
+.sheetBtn {
+  grid-area: btn;
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  height: 44px;
+  padding: 0 12px;
+  border: 1.5px solid var(--fg);
+  border-radius: 0;
+  background: var(--surface);
+  color: var(--fg);
+  font: 700 var(--t-sm) / 1 var(--f-sans);
+  cursor: pointer;
+  transition: box-shadow 0.3s var(--spring);
+}
+.sheetBtn:active {
+  transform: translateY(1px);
+}
+.sheetBtnOn {
+  box-shadow: 3px 3px 0 var(--line-2);
+}
+/* Three slider rows drawn as tiles. */
+.sheetIcon {
+  display: grid;
+  gap: 3px;
+  width: 14px;
+}
+.sheetIcon i {
+  height: 2px;
+  background: currentColor;
+}
+.sheetIcon i:nth-child(1) {
+  width: 100%;
+}
+.sheetIcon i:nth-child(2) {
+  width: 64%;
+}
+.sheetIcon i:nth-child(3) {
+  width: 82%;
+}
+.badge {
+  display: inline-grid;
+  place-items: center;
+  min-width: 20px;
+  height: 20px;
+  padding: 0 4px;
+  background: var(--strong);
+  color: var(--on-strong);
+  font: 600 11px / 1 var(--f-mono);
+}
+.sheet {
+  position: fixed;
+  inset: auto 0 0;
+  width: 100%;
+  max-width: none;
+  max-height: min(86dvh, 760px);
+  margin: 0;
+  padding: 0;
+  border: 0;
+  border-top: 1.5px solid var(--fg);
+  background: var(--surface);
+  color: var(--fg);
+  overflow: hidden;
+  box-shadow: 0 -18px 40px -24px rgba(11, 50, 48, 0.45);
+  animation: sheet-up 0.42s var(--ease-out) both;
+}
+.sheet[open] {
+  display: grid;
+  grid-template-rows: auto auto minmax(0, 1fr) auto;
+}
+/* A row of pond tiles along the top edge, as on the shortcut sheet. */
+.sheet::before {
+  content: '';
+  height: 6px;
+  background:
+    linear-gradient(90deg, var(--teal) 0 8px, transparent 8px) 0 0 / 40px 6px repeat-x,
+    linear-gradient(90deg, transparent 10px, var(--water-2) 10px 18px, transparent 18px) 0 0 / 40px 6px
+      repeat-x;
+}
+.sheet::backdrop {
+  background: rgba(11, 50, 48, 0.45);
+  animation: fade-in 0.25s both;
+}
+.sheetClosing {
+  animation: sheet-down 0.22s var(--ease-inout) both;
+}
+.sheetClosing::backdrop {
+  animation: fade-out 0.22s both;
+}
+@keyframes sheet-up {
+  from {
+    transform: translateY(100%);
+  }
+}
+@keyframes sheet-down {
+  to {
+    transform: translateY(100%);
+  }
+}
+@keyframes fade-in {
+  from {
+    opacity: 0;
+  }
+}
+@keyframes fade-out {
+  to {
+    opacity: 0;
+  }
+}
+.sheetHead {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  padding: 10px var(--gut) 10px;
+  border-bottom: 1px solid var(--line);
+}
+.sheetHead h2 {
+  font-size: 26px;
+}
+.sheetClose {
+  min-height: 44px;
+  padding: 0 12px;
+  border: 1.5px solid var(--line-2);
+  background: transparent;
+  color: var(--fg);
+  font: 600 13px / 1 var(--f-mono);
+  letter-spacing: 0.04em;
+  text-transform: uppercase;
+  cursor: pointer;
+}
+.sheetBody {
+  display: grid;
+  align-content: start;
+  gap: 24px;
+  padding: 18px var(--gut) 24px;
+  overflow-y: auto;
+  overscroll-behavior: contain;
+}
+.sheetBody .points,
+.sheetBody .arrives {
+  width: 100%;
+}
+.sheetBody .chips {
+  flex-wrap: wrap;
+}
+.sheetBody .chip {
+  flex: none;
+  min-height: 44px;
+}
+.sheetBody .range {
+  grid-template-columns: 1fr;
+}
+.sheetBody .exactField {
+  flex: 1;
+}
+.sheetBody .exactField input {
+  width: 100%;
+}
+.sheetBody .toggle {
+  justify-self: start;
+  min-height: 44px;
+}
+.sheetBody .sort {
+  display: grid;
+  gap: 8px;
+  margin-left: 0;
+}
+.sheetBody .sort select {
+  width: 100%;
+  height: 44px;
+}
+.sheetFoot {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  padding: 12px var(--gut) calc(12px + env(safe-area-inset-bottom, 0px));
+  border-top: 1px solid var(--line);
+}
+@media (prefers-reduced-motion: reduce) {
+  .tiles i {
+    transition: none;
+  }
+  .clear,
+  .sheet,
+  .sheet::backdrop {
+    animation: none;
+  }
+}

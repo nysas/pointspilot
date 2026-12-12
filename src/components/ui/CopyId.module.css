@@ -1,0 +1,89 @@
+.btn {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  min-height: 32px;
+  padding: 0;
+  border: 0;
+  background: none;
+  color: var(--fg);
+  font: 600 14px / 1.2 var(--f-sans);
+  font-variant-numeric: tabular-nums;
+  cursor: copy;
+}
+.id {
+  background: linear-gradient(currentColor, currentColor) no-repeat 0 100% / 0 1px;
+  transition: background-size 0.3s var(--ease-out);
+}
+.btn:hover .id {
+  background-size: 100% 1px;
+}
+/* Two overlapping squares, the usual "copy" glyph, drawn as tiles. */
+.tile {
+  position: relative;
+  width: 12px;
+  height: 12px;
+}
+.tile i {
+  position: absolute;
+  width: 8px;
+  height: 8px;
+  border: 1.5px solid currentColor;
+  background: var(--surface);
+}
+.tile i:first-child {
+  left: 0;
+  top: 0;
+}
+.tile i:last-child {
+  right: 0;
+  bottom: 0;
+}
+.done .tile i {
+  border-color: var(--teal);
+  background: var(--teal);
+  animation: flash 0.5s var(--spring) both;
+}
+.done .tile i:last-child {
+  animation-delay: 70ms;
+}
+@keyframes flash {
+  0% {
+    transform: scale(1.7);
+    background: var(--gold);
+  }
+}
+.hint {
+  font: 500 11px / 1 var(--f-mono);
+  letter-spacing: 0.04em;
+  text-transform: uppercase;
+  color: var(--muted);
+  opacity: 0;
+  transform: translateX(-4px);
+  transition:
+    opacity 0.2s,
+    transform 0.3s var(--spring);
+}
+.btn:hover .hint,
+.btn:focus-visible .hint,
+.done .hint {
+  opacity: 1;
+  transform: none;
+}
+.done .hint {
+  color: var(--ok);
+}
+@media (max-width: 760px), (pointer: coarse) {
+  .btn {
+    min-height: 44px;
+  }
+  .hint {
+    opacity: 1;
+    transform: none;
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  .done .tile i {
+    animation: none;
+  }
+}

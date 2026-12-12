@@ -1,0 +1,239 @@
+/* Playback: suggested prompts on the left, a typed-out sample conversation on the right. */
+.playback {
+  display: grid;
+  grid-template-columns: 1fr 1.05fr;
+  gap: var(--s-7) var(--s-8);
+  padding-top: var(--s-8);
+  padding-bottom: var(--s-8);
+  align-items: start;
+}
+.playback .lede {
+  margin-top: var(--s-4);
+}
+.prompts {
+  margin-top: var(--s-6);
+}
+.prompt {
+  position: relative;
+  display: block;
+  padding: var(--s-4) 0;
+  border-top: 1px solid var(--line);
+  font-weight: 600;
+  font-size: var(--t-lg);
+  text-decoration: none;
+  transition:
+    padding 0.5s var(--spring),
+    color 0.2s;
+}
+.prompts li:last-child .prompt {
+  border-bottom: 1px solid var(--line);
+}
+.prompt::before {
+  content: '';
+  position: absolute;
+  left: 0;
+  top: 50%;
+  width: 12px;
+  height: 12px;
+  margin-top: -6px;
+  background: var(--orange);
+  transform: scale(0);
+  transition: transform 0.4s var(--spring);
+}
+.prompt::after {
+  content: '\2192';
+  position: absolute;
+  right: 4px;
+  top: 50%;
+  translate: -8px -50%;
+  opacity: 0;
+  font-family: var(--f-mono);
+  transition:
+    opacity 0.2s,
+    translate 0.4s var(--spring);
+}
+.prompt:hover,
+.prompt:focus-visible {
+  padding-left: 26px;
+  color: var(--accent);
+}
+.prompt:hover::before,
+.prompt:focus-visible::before {
+  transform: none;
+}
+.prompt:hover::after,
+.prompt:focus-visible::after {
+  opacity: 1;
+  translate: 0 -50%;
+}
+.transcript {
+  position: relative;
+  padding: var(--s-5);
+  background: var(--ink);
+  color: var(--mint);
+  display: grid;
+  align-content: start;
+  gap: var(--s-4);
+  box-shadow: 18px 18px 0 rgba(11, 50, 48, 0.14);
+}
+.line {
+  display: grid;
+  grid-template-columns: 64px 1fr;
+  gap: var(--s-3);
+  font-size: var(--t-md);
+  line-height: 1.5;
+}
+.who {
+  padding-top: 4px;
+  font: 500 11px / 1.3 var(--f-mono);
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+  color: rgba(238, 248, 241, 0.6);
+}
+.you > span:last-child {
+  color: var(--gold);
+  font-weight: 600;
+}
+.tool > span:last-child {
+  font: 400 13px / 1.5 var(--f-mono);
+  color: var(--water);
+}
+.result {
+  display: inline-block;
+  margin-left: 10px;
+  padding: 0 6px;
+  background: rgba(144, 213, 202, 0.14);
+  color: var(--mint);
+  animation: result-in 0.45s var(--spring) both;
+}
+.result::before {
+  content: '\2192  ';
+  white-space: pre;
+  color: var(--orange);
+}
+@keyframes result-in {
+  from {
+    opacity: 0;
+    transform: translateX(-8px);
+  }
+}
+.typing > span:last-child::after {
+  content: '';
+  display: inline-block;
+  width: 0.55em;
+  height: 1em;
+  margin-left: 2px;
+  vertical-align: -0.12em;
+  background: currentColor;
+  animation: caret 0.8s steps(1) infinite;
+}
+@keyframes caret {
+  50% {
+    opacity: 0;
+  }
+}
+.picks {
+  display: grid;
+  gap: 4px;
+  margin-left: 76px;
+}
+.picks a {
+  display: grid;
+  grid-template-columns: 72px 1fr auto;
+  align-items: center;
+  gap: var(--s-3);
+  padding: 6px;
+  background: rgba(238, 248, 241, 0.07);
+  text-decoration: none;
+  transition:
+    background 0.2s,
+    translate 0.4s var(--spring);
+  animation: pick-in 0.6s var(--spring) both;
+}
+.picks li:nth-child(2) a {
+  animation-delay: 0.1s;
+}
+.picks li:nth-child(3) a {
+  animation-delay: 0.2s;
+}
+@keyframes pick-in {
+  from {
+    transform: translateX(-16px) scale(0.96);
+    opacity: 0;
+  }
+}
+.picks a:hover,
+.picks a:focus-visible {
+  background: rgba(238, 248, 241, 0.14);
+  translate: 4px 0;
+}
+.picks img {
+  width: 72px;
+  height: 58px;
+  object-fit: cover;
+}
+.picks b {
+  display: block;
+  font-size: 15px;
+}
+.picks .num {
+  font: 400 12px / 1.4 var(--f-mono);
+  color: rgba(238, 248, 241, 0.7);
+}
+.picks .cover {
+  width: 64px;
+  margin-right: 6px;
+  justify-self: end;
+}
+.picks .cover i[class=''] {
+  background: rgba(238, 248, 241, 0.18);
+}
+.again {
+  justify-self: start;
+  margin-left: 76px;
+  color: var(--water);
+}
+/* Hidden until the script ends, but it keeps its line so the box never grows. */
+.again[hidden] {
+  display: block;
+  visibility: hidden;
+}
+/* Lines still to come: faint tile bars the shape of the text they will hold. */
+.ghost .ghostText {
+  color: transparent;
+  background: rgba(238, 248, 241, 0.07);
+  box-decoration-break: clone;
+  -webkit-box-decoration-break: clone;
+  user-select: none;
+}
+.ghostPicks li {
+  height: 70px;
+  background: rgba(238, 248, 241, 0.05);
+}
+@media (max-width: 860px) {
+  .playback {
+    grid-template-columns: 1fr;
+  }
+  .picks,
+  .again {
+    margin-left: 0;
+  }
+  .line {
+    grid-template-columns: 1fr;
+    gap: 2px;
+  }
+  .picks a {
+    grid-template-columns: 64px 1fr;
+  }
+  .picks img {
+    width: 64px;
+    height: 52px;
+  }
+  .cover {
+    grid-column: 2;
+  }
+}
+
+:root[data-theme='dark'] .transcript {
+  background: #021213;
+}

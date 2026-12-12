@@ -1,0 +1,57 @@
+/*
+ * The page shell and the type primitives several home sections use. Each section imports this
+ * before its own module, so a section rule wins a tie with these (for example `.reach` padding over
+ * `.wrap`).
+ */
+.home {
+  overflow-x: clip;
+}
+.wrap {
+  width: min(100%, var(--wrap));
+  margin: 0 auto;
+  padding: 0 var(--gut);
+}
+.h2 {
+  font-size: var(--t-2xl);
+}
+.lede {
+  max-width: 34em;
+  color: var(--muted);
+  font-size: var(--t-lg);
+  line-height: 1.45;
+}
+.textlink {
+  padding: 0;
+  border: 0;
+  background: none;
+  color: var(--accent);
+  font: 600 var(--t-sm) / 1.4 var(--f-sans);
+  text-decoration: underline;
+  text-decoration-thickness: 1px;
+  text-underline-offset: 3px;
+  cursor: pointer;
+  transition:
+    text-underline-offset 0.3s var(--spring),
+    color 0.2s;
+}
+.textlink:hover {
+  text-underline-offset: 6px;
+}
+.ctas {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--s-2);
+}
+@media (max-width: 700px) {
+  .ctas {
+    width: 100%;
+  }
+}
+/* Touch: text links are 44px tall without moving the text. */
+@media (pointer: coarse) {
+  .textlink {
+    display: inline-flex;
+    align-items: center;
+    min-height: 44px;
+  }
+}

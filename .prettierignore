@@ -1,0 +1,8 @@
+dist
+coverage
+node_modules
+public/images
+playwright-report
+test-results
+recordings
+package-lock.json

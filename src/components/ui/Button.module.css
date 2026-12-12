@@ -1,0 +1,93 @@
+.btn {
+  --h: 44px;
+  position: relative;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: var(--s-2);
+  min-height: var(--h);
+  padding: 0 18px;
+  border: 2px solid transparent;
+  border-radius: var(--r-1);
+  font: 700 var(--t-sm) / 1 var(--f-sans);
+  font-variation-settings: 'wdth' 88;
+  letter-spacing: 0.01em;
+  text-decoration: none;
+  white-space: nowrap;
+  /* Hover lays a fill across in six tile steps rather than sliding smoothly. */
+  background-image: linear-gradient(var(--fill, transparent), var(--fill, transparent));
+  background-position: 0 0;
+  background-repeat: no-repeat;
+  background-size: 0% 100%;
+  transition:
+    background-size 0.42s steps(6, end),
+    border-color 0.42s steps(6, end),
+    transform 0.35s var(--spring),
+    box-shadow 0.2s,
+    color 0.2s;
+  -webkit-tap-highlight-color: transparent;
+}
+.btn:not(:disabled):hover {
+  background-size: 100% 100%;
+  transform: translate(-2px, -2px);
+  box-shadow: var(--tile-shadow);
+}
+.btn:not(:disabled):active {
+  transform: translate(0, 0);
+  box-shadow: none;
+  transition-duration: 0.42s, 0.42s, 0.08s, 0.08s, 0.2s;
+}
+.btn:disabled {
+  opacity: 0.55;
+}
+.primary {
+  --fill: var(--accent);
+  background-color: var(--strong);
+  color: var(--on-strong);
+}
+.primary:not(:disabled):hover {
+  border-color: var(--accent);
+}
+.accent {
+  --fill: var(--gold);
+  background-color: var(--accent-fill);
+  color: var(--ink);
+  border-color: var(--ink);
+}
+.secondary {
+  --fill: color-mix(in srgb, var(--teal) 24%, var(--surface));
+  background-color: var(--surface);
+  color: var(--fg);
+  border-color: var(--line-2);
+}
+.secondary:not(:disabled):hover {
+  border-color: var(--fg);
+}
+.ghost {
+  background: transparent;
+  color: var(--fg);
+  border-color: transparent;
+}
+.ghost:not(:disabled):hover {
+  background-color: var(--raise);
+  box-shadow: none;
+  transform: none;
+}
+.sm {
+  --h: 36px;
+  padding: 0 12px;
+  font-size: var(--t-xs);
+}
+.lg {
+  --h: 52px;
+  padding: 0 24px;
+  font-size: var(--t-md);
+}
+.block {
+  width: 100%;
+}
+@media (prefers-reduced-motion: reduce) {
+  .btn:not(:disabled):hover {
+    transform: none;
+  }
+}

@@ -1,0 +1,242 @@
+.wrap {
+  width: min(100%, var(--wrap));
+  margin: 0 auto;
+  padding: 24px var(--gut) var(--section);
+}
+.k {
+  font: 600 12px / 1.3 var(--f-mono);
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+  color: var(--muted);
+}
+.crumbs {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  margin-bottom: 28px;
+  font-size: 14px;
+  color: var(--muted);
+}
+.crumbs a {
+  color: var(--muted);
+}
+.crumbs a:hover {
+  color: var(--fg);
+}
+.crumbs li + li::before {
+  content: '/';
+  margin-right: 8px;
+}
+.crumbs [aria-current] {
+  color: var(--fg);
+  font-weight: 600;
+}
+.grid {
+  display: grid;
+  grid-template-columns: minmax(0, 1.1fr) minmax(0, 1fr);
+  gap: 48px 5vw;
+  align-items: start;
+}
+.art {
+  position: sticky;
+  top: calc(var(--header-h) + 24px);
+  display: grid;
+  gap: 12px;
+}
+.artBtn {
+  display: block;
+  width: 100%;
+  aspect-ratio: 4 / 3;
+  padding: 0;
+  border: 0;
+  background: none;
+  cursor: zoom-in;
+  box-shadow: 22px 22px 0 rgba(11, 50, 48, 0.1);
+}
+.artBtn[aria-pressed='true'] {
+  cursor: zoom-out;
+}
+.artBtn {
+  transition:
+    box-shadow 0.5s var(--spring),
+    transform 0.5s var(--spring);
+}
+.artBtn:hover {
+  box-shadow: 28px 28px 0 rgba(11, 50, 48, 0.12);
+  transform: translate(-3px, -3px);
+}
+.artBtn:active {
+  box-shadow: 16px 16px 0 rgba(11, 50, 48, 0.1);
+  transform: none;
+  transition-duration: 0.12s;
+}
+.art figcaption {
+  transition: color 0.2s;
+}
+.art:hover figcaption {
+  color: var(--accent);
+}
+.artBtn canvas {
+  display: block;
+  width: 100%;
+  height: 100%;
+}
+.info {
+  display: grid;
+  gap: 22px;
+  justify-items: start;
+  min-width: 0;
+}
+.name {
+  font-size: clamp(44px, 5.6vw, 92px);
+}
+.lede {
+  max-width: 34em;
+  color: var(--muted);
+  font-size: var(--t-lg);
+  line-height: 1.45;
+}
+.price {
+  display: flex;
+  align-items: flex-end;
+  gap: 16px;
+}
+.pts {
+  font-weight: 800;
+  font-variation-settings: 'wdth' 72;
+  font-size: clamp(64px, 7vw, 110px);
+  font-variant-numeric: tabular-nums;
+  line-height: 0.8;
+  letter-spacing: -0.03em;
+  /* Ink, not orange: the price is information. Orange is kept for state (the cover tiles). */
+  color: var(--fg);
+}
+.unit {
+  font: 400 12px / 1.6 var(--f-mono);
+  color: var(--muted);
+}
+.unit::first-line {
+  font-weight: 700;
+  font-size: 15px;
+  color: var(--fg);
+}
+.facts {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  width: 100%;
+  border-block: 1px solid var(--line-2);
+}
+.facts > div {
+  display: grid;
+  gap: 4px;
+  padding: 12px 12px 12px 0;
+  align-content: start;
+}
+.facts > div + div {
+  padding-left: 12px;
+  border-left: 1px solid var(--line);
+}
+.facts dd {
+  font-weight: 600;
+  font-size: 14px;
+}
+.afford {
+  display: grid;
+  gap: 10px;
+  width: 100%;
+}
+.debit {
+  color: var(--accent);
+}
+.ctas {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px;
+}
+.why {
+  font-size: 14px;
+  color: var(--muted);
+}
+.tags {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 4px 16px;
+  font: 400 13px / 1.6 var(--f-mono);
+}
+.tags a {
+  display: inline-block;
+  color: var(--fg);
+  text-decoration: none;
+  transition:
+    color 0.2s,
+    transform 0.3s var(--spring);
+}
+.tags a:hover {
+  transform: translateY(-2px);
+}
+.tags a:hover {
+  color: var(--accent);
+}
+.similar {
+  margin-top: var(--section);
+}
+.similar h2 {
+  font-size: clamp(34px, 4vw, 60px);
+  margin-bottom: 24px;
+}
+
+/* ── 404 ── */
+.missing {
+  display: grid;
+  gap: 20px;
+  justify-items: start;
+  padding-top: 8vh;
+}
+.missingWord {
+  width: min(520px, 100%);
+}
+.missingWord canvas {
+  width: 100%;
+  height: auto;
+}
+.missing h1 {
+  font-size: clamp(44px, 6vw, 96px);
+}
+
+@media (max-width: 760px), (pointer: coarse) {
+  .tags a {
+    padding: 10px 0;
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  .artBtn:hover {
+    transform: none;
+  }
+}
+@media (max-width: 860px) {
+  .grid {
+    grid-template-columns: 1fr;
+  }
+  .art {
+    position: relative;
+    top: 0;
+  }
+  .facts {
+    grid-template-columns: 1fr 1fr;
+  }
+  .facts > div:nth-child(3) {
+    padding-left: 0;
+    border-left: 0;
+  }
+  .facts > div:nth-child(n + 3) {
+    border-top: 1px solid var(--line);
+  }
+}
+/* Touch: tags are full 44px targets (breadcrumb links use the global text-link rule). */
+@media (pointer: coarse) {
+  .tags a {
+    display: inline-flex;
+    align-items: center;
+    min-height: 44px;
+  }
+}

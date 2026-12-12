@@ -1,0 +1,131 @@
+/* The seam: a wide, invisible hit strip with a grip in the middle. */
+.seam {
+  position: absolute;
+  top: 0;
+  bottom: 0;
+  left: calc(var(--split) * 100%);
+  z-index: 4;
+  width: 48px;
+  margin-left: -24px;
+  cursor: ew-resize;
+  touch-action: none;
+  opacity: calc(1 - var(--melt) * 5);
+  -webkit-tap-highlight-color: transparent;
+}
+.seam:focus-visible {
+  outline: none;
+}
+.grip {
+  position: absolute;
+  top: var(--grip-y, 50%);
+  left: 50%;
+  display: flex;
+  transform: translate(-50%, -50%);
+  background: var(--cream);
+  color: var(--ink);
+  font: 500 10px / 1 var(--f-mono);
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  box-shadow: 5px 5px 0 rgba(11, 50, 48, 0.3);
+  transition:
+    transform 0.45s var(--spring),
+    box-shadow 0.25s;
+}
+.grip > span {
+  padding: 9px 9px 8px;
+}
+.grip > span + span {
+  border-left: 2px solid var(--ink);
+  background: var(--orange);
+}
+/* Little arrows slide out on hover to say which way it moves. */
+.grip::before,
+.grip::after {
+  position: absolute;
+  top: 50%;
+  color: var(--cream);
+  font: 700 16px / 1 var(--f-mono);
+  text-shadow: 1px 1px 0 var(--ink);
+  opacity: 0;
+  transition:
+    opacity 0.2s,
+    translate 0.45s var(--spring);
+}
+.grip::before {
+  content: '\2039';
+  right: 100%;
+  translate: 4px -55%;
+}
+.grip::after {
+  content: '\203A';
+  left: 100%;
+  translate: -4px -55%;
+}
+.seam:hover .grip,
+.seam:focus-visible .grip {
+  transform: translate(-50%, -50%) scale(1.08);
+}
+.seam:hover .grip::before,
+.seam:focus-visible .grip::before {
+  opacity: 1;
+  translate: -6px -55%;
+}
+.seam:hover .grip::after,
+.seam:focus-visible .grip::after {
+  opacity: 1;
+  translate: 6px -55%;
+}
+.seam:focus-visible .grip {
+  outline: 3px solid var(--focus);
+  outline-offset: 3px;
+}
+.seam[data-drag] .grip {
+  transform: translate(-50%, -50%) scale(0.95);
+  box-shadow: 2px 2px 0 rgba(11, 50, 48, 0.3);
+}
+
+/* Portrait phones: the seam runs across the hero. Only the grip takes the pointer, so a finger
+   scrolling the page anywhere else along the seam still scrolls. */
+@media (max-width: 700px) {
+  .seam {
+    top: calc(var(--split) * 100%);
+    bottom: auto;
+    left: 0;
+    right: 0;
+    width: auto;
+    height: 0;
+    margin: 0;
+    pointer-events: none;
+    cursor: ns-resize;
+  }
+  .grip {
+    top: 0;
+    left: auto;
+    right: var(--gut);
+    flex-direction: column;
+    min-width: 64px;
+    text-align: center;
+    transform: translateY(-50%);
+    pointer-events: auto;
+    touch-action: none;
+    cursor: ns-resize;
+  }
+  .grip > span {
+    padding: 10px 10px 9px;
+  }
+  .grip > span + span {
+    border-left: 0;
+    border-top: 2px solid var(--ink);
+  }
+  .grip::before,
+  .grip::after {
+    display: none;
+  }
+  .seam:hover .grip,
+  .seam:focus-visible .grip {
+    transform: translateY(-50%) scale(1.06);
+  }
+  .seam[data-drag] .grip {
+    transform: translateY(-50%) scale(0.95);
+  }
+}

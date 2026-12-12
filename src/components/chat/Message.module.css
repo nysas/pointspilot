@@ -1,0 +1,279 @@
+.user {
+  display: flex;
+  justify-content: flex-end;
+}
+.bubble {
+  max-width: min(80%, 560px);
+  padding: 10px 14px;
+  background: var(--ink);
+  color: var(--mint);
+  font-weight: 500;
+  line-height: 1.5;
+  white-space: pre-wrap;
+  overflow-wrap: anywhere;
+  box-shadow: 5px 5px 0 rgba(11, 50, 48, 0.14);
+  transform-origin: 100% 100%;
+  animation: send-in 0.5s var(--spring) both;
+}
+/* Sent: the bubble rises from the composer and settles on its shadow. */
+@keyframes send-in {
+  from {
+    transform: translate(8px, 18px) scale(0.94);
+    box-shadow: 0 0 0 rgba(11, 50, 48, 0);
+    opacity: 0;
+  }
+}
+:root[data-theme='dark'] .bubble {
+  background: var(--water);
+  color: #061a1c;
+}
+.ai {
+  display: grid;
+  grid-template-columns: 30px minmax(0, 1fr);
+  gap: var(--s-3);
+}
+.avatar {
+  padding-top: 4px;
+  animation: pop 0.5s var(--spring) both;
+}
+@keyframes pop {
+  from {
+    transform: scale(0.4);
+    opacity: 0;
+  }
+}
+.body {
+  display: grid;
+  gap: var(--s-3);
+  min-width: 0;
+}
+.text {
+  animation: text-in 0.45s var(--ease-out) both;
+  max-width: 68ch;
+  font-size: var(--t-md);
+  line-height: 1.6;
+  overflow-wrap: anywhere;
+}
+.text p + p,
+.text ul,
+.text ol {
+  margin-top: 0.7em;
+}
+.text ul {
+  list-style: square;
+  padding-left: 1.2em;
+}
+.text ol {
+  list-style: decimal;
+  padding-left: 1.4em;
+}
+.text strong {
+  font-weight: 700;
+}
+.text a {
+  color: var(--accent);
+}
+.text code {
+  font: 400 0.9em var(--f-mono);
+  padding: 0 3px;
+  background: var(--raise);
+}
+/* Orange tile caret on the text that is still streaming. */
+.streaming .text:last-of-type > :last-child::after {
+  content: '';
+  display: inline-block;
+  width: 0.5em;
+  height: 1em;
+  margin-left: 3px;
+  vertical-align: -0.14em;
+  background: var(--orange);
+  animation: caret 0.8s steps(1) infinite;
+}
+@keyframes caret {
+  50% {
+    opacity: 0;
+  }
+}
+@keyframes text-in {
+  from {
+    transform: translateY(6px);
+    opacity: 0;
+  }
+}
+
+.typing {
+  display: flex;
+  align-items: center;
+  gap: var(--s-3);
+  min-height: 28px;
+  font: 400 12px / 1.3 var(--f-mono);
+  color: var(--muted);
+  animation: text-in 0.35s var(--ease-out) both;
+}
+.typingLabel {
+  animation: label-in 0.35s var(--ease-out) both;
+}
+@keyframes label-in {
+  from {
+    transform: translateY(70%);
+    opacity: 0;
+  }
+}
+.tiles {
+  display: grid;
+  grid-template-columns: repeat(4, 8px);
+  gap: 2px;
+}
+.tiles i {
+  height: 8px;
+  background: var(--line-2);
+  animation: lay 1.2s steps(1, end) infinite;
+}
+.tiles i:nth-child(2) {
+  animation-delay: 0.15s;
+}
+.tiles i:nth-child(3) {
+  animation-delay: 0.3s;
+}
+.tiles i:nth-child(4) {
+  animation-delay: 0.45s;
+}
+@keyframes lay {
+  0%,
+  100% {
+    background: var(--line-2);
+  }
+  20%,
+  60% {
+    background: var(--orange);
+  }
+}
+
+.error {
+  animation: text-in 0.4s var(--ease-out) both;
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 10px 16px;
+  padding: 10px 12px;
+  border: 1.5px solid var(--bad);
+  background: var(--bad-bg);
+  color: var(--bad);
+  font-weight: 600;
+  font-size: var(--t-sm);
+}
+.actions {
+  animation: fade 0.5s 0.15s backwards;
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 4px 16px;
+  font-size: 12px;
+  color: var(--muted);
+}
+.act {
+  min-height: 28px;
+  padding: 0;
+  border: 0;
+  background: none;
+  color: var(--muted);
+  font: 500 12px / 1 var(--f-mono);
+  cursor: pointer;
+}
+.act:hover,
+.act:focus-visible {
+  color: var(--fg);
+  text-decoration: underline;
+  text-underline-offset: 3px;
+}
+@keyframes fade {
+  from {
+    opacity: 0;
+  }
+}
+/* Its own line above the actions, so Copy and Regenerate never wrap apart. */
+.stopped {
+  justify-self: start;
+  font-size: 12px;
+  animation: fade 0.5s 0.15s backwards;
+  padding: 2px 6px;
+  background: var(--warn-bg);
+  color: var(--warn);
+  font-weight: 600;
+}
+.meta {
+  font-family: var(--f-mono);
+}
+
+/* Tool calls, dev builds (brief §5.2). */
+.steps {
+  font: 400 12px / 1.45 var(--f-mono);
+  border: 1px solid var(--line-2);
+  background: var(--surface);
+}
+.steps summary {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 4px 12px;
+  padding: 8px 10px;
+  cursor: pointer;
+  color: var(--muted);
+}
+.stepNames {
+  color: var(--fg);
+}
+.stepMs {
+  margin-left: auto;
+}
+.steps ol {
+  display: grid;
+  gap: 8px;
+  padding: 0 10px 10px;
+}
+.call {
+  color: var(--accent);
+  word-break: break-all;
+}
+.out {
+  margin: 4px 0 0;
+  padding: 8px;
+  max-height: 160px;
+  overflow: auto;
+  background: var(--raise);
+  white-space: pre-wrap;
+  word-break: break-word;
+}
+.wait {
+  color: var(--muted);
+}
+.bad {
+  color: var(--bad);
+}
+
+@media (max-width: 760px), (pointer: coarse) {
+  .act {
+    min-height: 44px;
+    min-width: 44px;
+    text-align: left;
+  }
+  .error > button {
+    --h: 44px;
+  }
+  .steps summary {
+    min-height: 44px;
+    align-items: center;
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  .bubble,
+  .avatar,
+  .text,
+  .typing,
+  .typingLabel,
+  .error,
+  .actions,
+  .stopped,
+  .tiles i {
+    animation: none;
+  }
+}

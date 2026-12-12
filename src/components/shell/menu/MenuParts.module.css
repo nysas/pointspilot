@@ -1,0 +1,514 @@
+/* Parts every menu style shares. Variants tune them through custom properties:
+   --menu-size (link label size) and the colour tokens, which dark surfaces redefine. */
+
+/* ── Links ───────────────────────────────────────────────────────── */
+.links {
+  --size: var(--menu-size, clamp(40px, 6vw, 76px));
+  display: grid;
+  gap: 2px;
+  align-content: start;
+}
+.links li {
+  overflow: hidden;
+}
+.link {
+  position: relative;
+  display: grid;
+  gap: 2px;
+  min-height: 44px;
+  padding: 6px 56px 8px 0;
+  color: var(--fg);
+  text-decoration: none;
+  -webkit-tap-highlight-color: transparent;
+}
+.label {
+  display: inline-block;
+  justify-self: start;
+  font-weight: 800;
+  font-variation-settings: 'wdth' 72;
+  font-size: var(--size);
+  line-height: 0.92;
+  letter-spacing: -0.025em;
+  transition:
+    transform 0.6s var(--spring),
+    color 0.2s;
+}
+.line {
+  font: 400 var(--t-xs) / 1.4 var(--f-mono);
+  color: var(--muted);
+  transition: transform 0.6s var(--spring) 0.03s;
+}
+/* A single tile slides in ahead of the hovered word. */
+.link::before {
+  content: '';
+  position: absolute;
+  left: 0;
+  top: calc(6px + 0.2em);
+  width: 0.5em;
+  height: 0.5em;
+  font-size: var(--size);
+  background: var(--accent-fill);
+  box-shadow: 0.08em 0.1em 0 rgba(11, 50, 48, 0.25);
+  transform: scale(0);
+  transition: transform 0.45s var(--spring);
+}
+.link:hover::before,
+.link:focus-visible::before,
+.link[aria-current='page']::before {
+  transform: scale(1);
+}
+.link:hover .label,
+.link:focus-visible .label,
+.link[aria-current='page'] .label,
+.link:hover .line,
+.link:focus-visible .line,
+.link[aria-current='page'] .line {
+  transform: translateX(calc(var(--size) * 0.78));
+}
+.link[aria-current='page'] .label {
+  color: var(--accent);
+}
+.link:active .label {
+  transform: translateX(calc(var(--size) * 0.78)) scale(0.97);
+  transition-duration: 0.12s;
+}
+/* Touch has no hover: no sticky hover offsets after a tap. */
+@media (hover: none) {
+  .link:hover:not([aria-current='page']) .label,
+  .link:hover:not([aria-current='page']) .line {
+    transform: none;
+  }
+  .link:hover:not([aria-current='page'])::before {
+    transform: scale(0);
+  }
+}
+
+/* Links rise out of their own line box on open. */
+@keyframes rise {
+  from {
+    transform: translateY(105%);
+  }
+}
+.links[data-enter='rise'][data-shown='true'] li > a {
+  animation: rise 0.8s var(--ease-out) both;
+  animation-delay: calc(var(--i) * 55ms + var(--base, 160ms));
+}
+
+/* Serif drawer: Bodoni, light until hovered. */
+.serif .label {
+  font-family: 'Bodoni Moda Variable', 'Bodoni Moda', 'Didot', 'Bodoni 72', serif;
+  font-weight: 400;
+  font-variation-settings: 'opsz' 96;
+  letter-spacing: -0.015em;
+  font-size: var(--menu-size, clamp(46px, 6vw, 80px));
+  line-height: 1;
+  transition:
+    font-weight 0.5s var(--ease-out),
+    transform 0.6s var(--spring),
+    color 0.2s;
+}
+.serif {
+  --size: var(--menu-size, clamp(46px, 6vw, 80px));
+}
+.serif .link:hover .label,
+.serif .link:focus-visible .label,
+.serif .link[aria-current='page'] .label {
+  font-weight: 700;
+  color: var(--cream);
+}
+.serif .link::before {
+  background: var(--gold);
+}
+
+/* ── Picture ─────────────────────────────────────────────────────── */
+.pic {
+  display: grid;
+  gap: var(--s-2);
+  align-content: start;
+}
+.pic canvas,
+.pic > i {
+  display: block;
+  width: 100%;
+  aspect-ratio: 4 / 3;
+  height: auto;
+}
+.pic figcaption {
+  font: 400 var(--t-xs) / 1.4 var(--f-mono);
+  color: var(--muted);
+}
+
+/* ── Meta: style picker, theme, small print ──────────────────────── */
+.meta {
+  container-type: inline-size;
+  display: grid;
+  gap: var(--s-3);
+  padding-top: var(--s-4);
+  border-top: 1px solid var(--line-2);
+}
+.metaRow {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) auto;
+  align-items: start;
+  gap: var(--s-3) var(--s-6);
+}
+.k {
+  font: 500 11px / 1 var(--f-mono);
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+  color: var(--muted);
+}
+.picker {
+  display: grid;
+  gap: 6px;
+  min-width: 0;
+}
+.pickHead {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  min-height: 14px;
+}
+.saved {
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+  font: 500 11px / 1 var(--f-mono);
+  color: var(--fg);
+}
+.saved svg {
+  width: 11px;
+  height: 11px;
+  fill: none;
+  stroke: var(--accent-fill);
+  stroke-width: 2;
+  stroke-linecap: square;
+  stroke-dasharray: 14;
+  animation: tick 0.45s var(--ease-out) 0.5s both;
+}
+@keyframes tick {
+  from {
+    stroke-dashoffset: 14;
+  }
+}
+.opts {
+  position: relative;
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0 14px;
+  margin-left: -2px;
+  padding-left: 2px;
+}
+.opt {
+  position: relative;
+  min-height: 34px;
+  padding: 6px 0;
+  border: 0;
+  background: none;
+  color: var(--muted);
+  font: 600 13px / 1.2 var(--f-sans);
+  white-space: nowrap;
+  cursor: pointer;
+  transition: color 0.2s;
+}
+.opt:hover,
+.opt:focus-visible,
+.opt[aria-pressed='true'] {
+  color: var(--fg);
+}
+.mark {
+  position: absolute;
+  left: 0;
+  right: 0;
+  bottom: 4px;
+  height: 2px;
+  background: var(--accent-fill);
+}
+.peek {
+  display: flex;
+  align-items: flex-start;
+  gap: 12px;
+}
+.note {
+  position: relative;
+  flex: 1;
+  min-width: 0;
+  min-height: 1.45em;
+  font: 400 var(--t-xs) / 1.45 var(--f-mono);
+  color: var(--muted);
+}
+.note span {
+  display: block;
+}
+.theme {
+  display: grid;
+  gap: 8px;
+  justify-items: start;
+}
+.seg {
+  display: inline-flex;
+  border: 2px solid var(--line-2);
+  border-radius: var(--r-1);
+}
+.seg button {
+  min-height: 34px;
+  padding: 6px 12px;
+  border: 0;
+  background: transparent;
+  color: var(--fg);
+  font: 600 var(--t-xs) / 1 var(--f-mono);
+  cursor: pointer;
+  transition:
+    background-color 0.2s,
+    color 0.2s;
+}
+.seg button:hover:not([aria-pressed='true']) {
+  background: var(--raise);
+}
+.seg button[aria-pressed='true'] {
+  background: var(--strong);
+  color: var(--on-strong);
+}
+.small {
+  font-size: var(--t-sm);
+  color: var(--muted);
+}
+.small a {
+  color: var(--fg);
+}
+
+/* Narrow menus: the styles become one row that scrolls sideways, theme drops below. */
+@container (max-width: 640px) {
+  .metaRow {
+    grid-template-columns: minmax(0, 1fr);
+  }
+}
+@container (max-width: 380px) {
+  .opts {
+    flex-wrap: nowrap;
+    overflow-x: auto;
+    overscroll-behavior-x: contain;
+    scroll-snap-type: x proximity;
+    scrollbar-width: none;
+    margin-right: -2px;
+    padding-right: 24px;
+  }
+  .opts[data-more='end'] {
+    mask-image: linear-gradient(90deg, #000 calc(100% - 32px), transparent);
+  }
+  .opts[data-more='start'] {
+    mask-image: linear-gradient(90deg, transparent, #000 32px);
+  }
+  .opts[data-more='both'] {
+    mask-image: linear-gradient(90deg, transparent, #000 32px, #000 calc(100% - 32px), transparent);
+  }
+  .opts::-webkit-scrollbar {
+    display: none;
+  }
+  .opt {
+    scroll-snap-align: start;
+  }
+  .note {
+    min-height: 2.9em;
+  }
+}
+/* Touch: every control at least 44px tall. */
+@media (pointer: coarse), (max-width: 560px) {
+  .opt,
+  .seg button {
+    min-height: 44px;
+  }
+}
+
+/* ── Style preview: a 46×32 thumbnail of each style's motion, looped ─ */
+.preview {
+  position: relative;
+  flex: none;
+  width: 46px;
+  height: 32px;
+  overflow: hidden;
+  border: 1.5px solid var(--line-2);
+  border-radius: var(--r-1);
+  background: var(--menu-ink);
+  --dur: 2.6s;
+}
+.preview i {
+  position: absolute;
+  inset: 0;
+  transform: var(--c, none);
+  animation: preview var(--dur) var(--ease-inout) infinite both;
+  animation-delay: var(--d, 0s);
+}
+@keyframes preview {
+  0%,
+  14% {
+    transform: var(--c, none);
+  }
+  44%,
+  82% {
+    transform: var(--o, none);
+  }
+  100% {
+    transform: var(--c, none);
+  }
+}
+.pvPage {
+  background-color: var(--mint);
+  background-image:
+    linear-gradient(var(--ink), var(--ink)), linear-gradient(rgba(11, 50, 48, 0.25), rgba(11, 50, 48, 0.25));
+  background-size:
+    16px 3px,
+    26px 2px;
+  background-position:
+    5px 10px,
+    5px 17px;
+  background-repeat: no-repeat;
+}
+.pvMenu {
+  display: none;
+  background: var(--menu-ink);
+}
+/* Covering styles: the menu arrives on top of the page. */
+.preview:is([data-v='morph'], [data-v='top'], [data-v='bottom'], [data-v='serif']) .pvMenu:first-child,
+.preview[data-v='layers'] .pvMenu {
+  display: block;
+  z-index: 1;
+}
+/* Under-page styles: the menu waits beneath; the page moves. */
+.preview:is([data-v='push-right'], [data-v='diagonal'], [data-v='drop'], [data-v='push-down'])
+  .pvMenu:first-child {
+  display: block;
+}
+.preview:is([data-v='morph'], [data-v='top']) .pvMenu:first-child,
+.preview[data-v='layers'] .pvMenu:nth-child(3) {
+  background-color: var(--paper);
+  background-image: linear-gradient(var(--orange), var(--orange)), linear-gradient(var(--ink), var(--ink));
+  background-size:
+    12px 3px,
+    9px 3px;
+  background-position:
+    5px 5px,
+    5px 11px;
+  background-repeat: no-repeat;
+}
+.preview[data-v='morph'] .pvMenu:first-child {
+  inset: 3px 3px 6px 9px;
+  outline: 1px solid var(--ink);
+  box-shadow: 0 2px 6px rgba(11, 50, 48, 0.35);
+  transform-origin: 100% 0;
+  --c: scale(0.24, 0.26);
+}
+.preview[data-v='top'] .pvMenu:first-child {
+  inset: 0 0 auto;
+  height: 22px;
+  border-bottom: 1px solid var(--ink);
+  transform-origin: 50% 0;
+  --c: scaleY(0.3);
+}
+.preview[data-v='layers'] .pvMenu {
+  --c: translateY(-102%);
+}
+.preview[data-v='layers'] .pvMenu:nth-child(1) {
+  background: var(--deep);
+}
+.preview[data-v='layers'] .pvMenu:nth-child(2) {
+  background: var(--orange);
+  --d: 0.08s;
+}
+.preview[data-v='layers'] .pvMenu:nth-child(3) {
+  --d: 0.16s;
+}
+.preview[data-v='bottom'] .pvMenu:first-child {
+  inset: auto 8px 2px;
+  height: 22px;
+  transform-origin: 50% 100%;
+  --c: scale(0.62, 0.22);
+}
+.preview[data-v='serif'] .pvMenu:first-child {
+  inset: -30px -30px auto auto;
+  width: 66px;
+  height: 66px;
+  border-radius: 50%;
+  background: var(--rust);
+  --c: scale(0);
+}
+.preview[data-v='push-right'] .pvMenu:first-child {
+  left: auto;
+  width: 18px;
+}
+.preview[data-v='push-right'] .pvPage {
+  --o: translateX(-18px);
+}
+.preview[data-v='diagonal'] .pvMenu:first-child {
+  background: var(--deep);
+}
+.preview[data-v='diagonal'] .pvPage {
+  --o: translate(9px, 17px) rotate(-7deg) scale(0.84);
+}
+.preview[data-v='drop'] .pvPage {
+  transform-origin: 50% 0;
+  --o: translateY(19px) scale(0.86);
+}
+.preview[data-v='push-down'] .pvPage {
+  --o: translateY(16px);
+}
+/* Covering styles leave the page alone. */
+.preview:is([data-v='morph'], [data-v='top'], [data-v='layers'], [data-v='bottom'], [data-v='serif'])
+  .pvPage {
+  animation: none;
+}
+/* Idle, the thumbnail rests open; it only plays while a style is under the pointer or focus. */
+.preview:not([data-live='true']) i {
+  animation: none;
+  transform: var(--o, none);
+}
+/* Reduced motion: no loop, just the style's open state. */
+@media (prefers-reduced-motion: reduce) {
+  .preview i {
+    animation: none !important;
+    transform: var(--o, none);
+  }
+}
+@container (max-width: 380px) {
+  .preview {
+    display: none;
+  }
+}
+
+/* ── Scrim ───────────────────────────────────────────────────────── */
+.scrim {
+  position: fixed;
+  inset: 0;
+  z-index: 29;
+  background: rgba(11, 50, 48, 0.42);
+  cursor: pointer;
+}
+:global(:root[data-theme='dark']) .scrim {
+  background: rgba(0, 0, 0, 0.55);
+}
+
+/* Rotating or resizing while open: everything snaps to its new geometry instead of gliding there. */
+:global(html[data-menu-resizing] *) {
+  transition: none !important;
+}
+
+/* ── Dark surfaces: redefine the tokens, the parts follow. ───────── */
+.dark {
+  --fg: var(--mint);
+  --muted: rgba(238, 248, 241, 0.68);
+  --line: rgba(238, 248, 241, 0.14);
+  --line-2: rgba(238, 248, 241, 0.24);
+  --raise: rgba(238, 248, 241, 0.08);
+  --accent: var(--gold);
+  --strong: var(--mint);
+  --on-strong: var(--ink);
+  --focus: #8cc8ff;
+  color: var(--fg);
+}
+
+/* Reduced motion: links are simply there (the surface around them fades). */
+@media (prefers-reduced-motion: reduce) {
+  .links[data-enter='rise'][data-shown='true'] li > a {
+    animation: none !important;
+  }
+}

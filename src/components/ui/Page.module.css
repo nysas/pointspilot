@@ -1,0 +1,43 @@
+.wrap {
+  width: min(100%, var(--wrap));
+  margin: 0 auto;
+  padding: 0 var(--gut);
+}
+.head {
+  display: grid;
+  grid-template-columns: 1fr auto;
+  align-items: end;
+  gap: var(--s-4) var(--s-6);
+  padding: var(--s-7) 0 var(--s-5);
+}
+.title {
+  font-size: var(--t-3xl);
+  line-height: 0.86;
+  /* Room for descenders (the "g" in "log") above the lead at the tight line height. */
+  padding-bottom: 0.1em;
+}
+.lead {
+  grid-column: 1;
+  max-width: 60ch;
+  color: var(--muted);
+  font-size: var(--t-lg);
+  line-height: 1.4;
+}
+.aside {
+  grid-column: 2;
+  grid-row: 1 / span 2;
+  align-self: end;
+}
+@media (max-width: 760px) {
+  .head {
+    grid-template-columns: 1fr;
+    padding-top: var(--s-6);
+  }
+  .aside {
+    grid-column: 1;
+    grid-row: auto;
+  }
+  .lead {
+    font-size: var(--t-md);
+  }
+}

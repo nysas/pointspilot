@@ -1,0 +1,111 @@
+.skip {
+  position: fixed;
+  left: var(--s-3);
+  top: var(--s-3);
+  z-index: 100;
+  padding: 10px 14px;
+  background: var(--strong);
+  color: var(--on-strong);
+  font-weight: 700;
+  transform: translateY(-200%);
+}
+.skip:focus-visible {
+  transform: none;
+}
+.main {
+  min-height: calc(100dvh - var(--header-h));
+  padding-top: var(--header-h);
+}
+.main:focus {
+  outline: none;
+}
+.fallback {
+  display: grid;
+  place-items: center;
+  min-height: 60vh;
+}
+.fallback i {
+  width: 18px;
+  height: 18px;
+  background: var(--accent-fill);
+  animation: spin 0.9s var(--ease-inout) infinite;
+}
+@keyframes spin {
+  to {
+    transform: rotate(180deg);
+  }
+}
+
+/* ── The page as one sheet that menu styles can move ─────────────── */
+.site {
+  position: relative;
+  z-index: 2;
+  min-height: 100dvh;
+  background-color: var(--bg);
+  background-image:
+    linear-gradient(var(--grid) 1px, transparent 1px),
+    linear-gradient(90deg, var(--grid) 1px, transparent 1px);
+  background-size: var(--tile) var(--tile);
+  transition:
+    transform 0.85s var(--ease-inout),
+    box-shadow 0.85s var(--ease-inout);
+}
+/* Room for the bottom-bar style's trigger, so it never sits on the last line of the page. */
+.site[data-variant='bottom'] {
+  padding-bottom: 84px;
+}
+.site[data-clip='true'] {
+  clip-path: inset(var(--menu-sy, 0px) -80px calc(100% - var(--menu-sy, 0px) - var(--menu-vh, 100vh)) -80px);
+}
+.site[data-moved='true'] {
+  box-shadow:
+    0 0 0 1px var(--line-2),
+    0 30px 80px rgba(11, 50, 48, 0.28);
+}
+.site[data-moved='true'][data-variant='push-right'] {
+  transform: translateX(calc(-1 * var(--menu-pr-w)));
+}
+.site[data-moved='true'][data-variant='push-down'] {
+  transform: translateY(var(--menu-pdn-h, min(460px, 70svh)));
+}
+/* Tip and drop pivot about what was on screen (--menu-vy: the viewport's centre on the page). */
+.site[data-origin='diagonal'] {
+  transform-origin: 50% var(--menu-vy, 50vh);
+}
+.site[data-moved='true'][data-variant='diagonal'] {
+  transform: var(--menu-dg);
+}
+.site[data-origin='drop'] {
+  transform-origin: 50% calc(var(--menu-vy, 50vh) - 50svh);
+}
+.site[data-moved='true'][data-variant='drop'] {
+  transform: var(--menu-drop);
+}
+.shield {
+  position: absolute;
+  inset: 0;
+  z-index: 50;
+  width: 100%;
+  padding: 0;
+  border: 0;
+  background: transparent;
+  cursor: pointer;
+}
+.shield:focus {
+  outline: none;
+}
+@media (prefers-reduced-motion: reduce) {
+  .site[data-moved='true'] {
+    transform: none !important;
+    box-shadow: none;
+  }
+  .shield {
+    background: rgba(11, 50, 48, 0.4);
+    animation: shade 0.2s linear both !important;
+  }
+}
+@keyframes shade {
+  from {
+    opacity: 0;
+  }
+}

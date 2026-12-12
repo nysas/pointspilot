@@ -1,0 +1,370 @@
+.wrap {
+  width: min(100%, var(--wrap));
+  margin: 0 auto;
+  padding: clamp(24px, 6vh, 64px) var(--gut) var(--section);
+}
+.k {
+  font: 600 12px / 1.3 var(--f-mono);
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+  color: var(--muted);
+}
+.head {
+  display: grid;
+  gap: var(--s-3);
+  justify-items: start;
+}
+.balH {
+  position: relative;
+  display: flex;
+  flex-wrap: wrap;
+  align-items: flex-start;
+  gap: 12px 20px;
+  line-height: 0.82;
+}
+/* Arriving from the redeem dialog, the route wipe is still clearing: roll and drop once it has. */
+.balH .delta {
+  margin-top: 0.6em;
+  animation-delay: 0.9s, 3.6s;
+}
+.bal {
+  --roll-delay: 750ms;
+  display: block;
+  font-size: clamp(88px, 17vw, 280px);
+  letter-spacing: -0.04em;
+}
+.unit {
+  font-weight: 800;
+  font-variation-settings: 'wdth' 72;
+  font-size: var(--t-xl);
+  line-height: 1;
+  /* Ink: the expiring tiles and the countdown below are the page's only orange. */
+  color: var(--fg);
+}
+.lede {
+  max-width: 34em;
+  color: var(--muted);
+  font-size: var(--t-lg);
+  line-height: 1.45;
+}
+.ctas {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px;
+  margin-top: var(--s-2);
+}
+.textlink {
+  min-height: 32px;
+  padding: 0;
+  border: 0;
+  background: none;
+  color: var(--accent);
+  font: 600 14px / 1 var(--f-sans);
+  cursor: pointer;
+}
+
+/* ── Balance bar: 100 tiles, the expiring share in orange ── */
+.barSec {
+  margin-top: var(--section);
+}
+.tiles {
+  display: grid;
+  grid-template-columns: repeat(50, 1fr);
+  gap: 3px;
+}
+.tiles i {
+  aspect-ratio: 1;
+  background: var(--teal);
+  animation: tile-set 0.5s var(--spring) backwards;
+  animation-delay: calc(var(--i, 0) * 6ms + 100ms);
+  transition: background-color 0.3s steps(2);
+  transition-delay: calc(var(--i, 0) * 4ms);
+}
+.tiles i.lapse {
+  background: var(--orange);
+}
+@keyframes tile-set {
+  from {
+    transform: scale(0.2);
+  }
+}
+.legend {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px 28px;
+  margin-top: 14px;
+  font: 400 13px / 1.4 var(--f-mono);
+}
+.legend i {
+  display: inline-block;
+  width: 10px;
+  height: 10px;
+  margin-right: 6px;
+  background: var(--teal);
+}
+.legend i.lapse {
+  background: var(--orange);
+}
+
+/* ── Expiring ── */
+.expiry {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 32px 5vw;
+  align-items: center;
+  margin-top: var(--section);
+  padding: calc(var(--section) * 0.6) 0;
+  border-block: 1px solid var(--line-2);
+}
+.days canvas {
+  width: 100%;
+  height: auto;
+}
+.expCopy {
+  display: grid;
+  gap: 18px;
+  justify-items: start;
+}
+.expCopy h2 {
+  font-size: clamp(34px, 4vw, 60px);
+}
+.expCopy p {
+  color: var(--muted);
+}
+.batches {
+  display: grid;
+  gap: 4px;
+  font: 400 14px / 1.4 var(--f-mono);
+}
+.batches li {
+  display: flex;
+  gap: 12px;
+}
+.batches b {
+  color: var(--accent);
+}
+/* Tone line: a quiet orange tile for "coming up"; within a week it turns red and pulses in steps. */
+.tone {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  font: 600 11px / 1 var(--f-mono);
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: var(--accent);
+}
+.tone i {
+  width: 10px;
+  height: 10px;
+  background: var(--orange);
+}
+.urgent .tone {
+  color: var(--bad);
+}
+.urgent .tone i {
+  background: var(--red);
+  animation: urgent 1.6s steps(2) infinite;
+}
+@keyframes urgent {
+  50% {
+    background: var(--gold);
+  }
+}
+.urgent .expCopy h2 {
+  color: var(--bad);
+}
+.urgent {
+  border-color: color-mix(in srgb, var(--red) 45%, transparent);
+}
+
+/* ── History ── */
+.history {
+  margin-top: var(--section);
+}
+.histHead {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  gap: 12px 28px;
+  margin-bottom: 18px;
+}
+.histHead h2 {
+  font-size: clamp(40px, 5vw, 76px);
+}
+.histHead p {
+  font: 400 13px / 1.4 var(--f-mono);
+  color: var(--muted);
+}
+.histHead button {
+  margin-left: auto;
+}
+.skel {
+  display: grid;
+  gap: 8px;
+}
+.tableWrap {
+  overflow-x: auto;
+}
+.table {
+  width: 100%;
+  border-collapse: collapse;
+  font-size: 15px;
+}
+.table th {
+  padding: 10px 12px 10px 0;
+  border-bottom: 1.5px solid var(--fg);
+  font: 500 11px / 1.3 var(--f-mono);
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+  text-align: left;
+  color: var(--muted);
+}
+.table td {
+  padding: 10px 12px 10px 0;
+  border-bottom: 1px solid var(--line);
+  vertical-align: middle;
+}
+.num {
+  text-align: right !important;
+  font-family: var(--f-mono);
+  font-weight: 700;
+  white-space: nowrap;
+}
+.mono {
+  font: 400 13px / 1.4 var(--f-mono);
+  white-space: nowrap;
+}
+.reward {
+  display: inline-flex;
+  align-items: center;
+  gap: 12px;
+  font-weight: 600;
+}
+.reward img {
+  flex: none;
+  width: 48px;
+  height: 36px;
+}
+.reward a {
+  color: var(--fg);
+  text-decoration: none;
+}
+.reward a:hover {
+  color: var(--accent);
+}
+.qty {
+  font: 500 13px / 1 var(--f-mono);
+  color: var(--muted);
+}
+.status {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  font: 500 12px / 1.3 var(--f-mono);
+  white-space: nowrap;
+}
+.status::before {
+  content: '';
+  width: 9px;
+  height: 9px;
+  background: var(--teal);
+}
+.pending::before {
+  background: var(--gold);
+}
+.failed::before {
+  background: var(--red);
+}
+/* Rows lay in one after another; a just-redeemed row glows gold and keeps an orange tile. */
+.table tbody td {
+  animation: row-in 0.5s var(--ease-out) backwards;
+  animation-delay: calc(var(--r, 0) * 55ms + 120ms);
+}
+@keyframes row-in {
+  from {
+    transform: translateY(8px);
+    opacity: 0;
+  }
+}
+.table tbody tr {
+  transition: background-color 0.2s;
+}
+.table tbody tr:hover {
+  background: var(--raise);
+}
+.new {
+  background: linear-gradient(90deg, color-mix(in srgb, var(--gold) 38%, transparent), transparent 70%);
+  animation: glow 3s var(--ease-out) 0.6s both;
+}
+@keyframes glow {
+  from {
+    background-color: color-mix(in srgb, var(--gold) 45%, transparent);
+  }
+}
+.new .cReward {
+  box-shadow: inset 4px 0 0 var(--orange);
+  padding-left: 10px;
+}
+@media (max-width: 760px) {
+  .expiry {
+    grid-template-columns: 1fr;
+  }
+  .tiles {
+    grid-template-columns: repeat(25, 1fr);
+  }
+  .hideSm {
+    display: none;
+  }
+  /* History as stacked rows: name and points on top, date and status beneath. Roles keep the table semantics. */
+  .table thead {
+    position: absolute;
+    width: 1px;
+    height: 1px;
+    overflow: hidden;
+    clip-path: inset(50%);
+  }
+  .table tbody,
+  .table tr {
+    display: grid;
+  }
+  .table tr {
+    grid-template-columns: 1fr auto;
+    grid-template-areas: 'r p' 'd s';
+    gap: 6px 12px;
+    padding: 14px 0;
+    border-bottom: 1px solid var(--line);
+  }
+  .table td {
+    padding: 0;
+    border: 0;
+  }
+  .cReward {
+    grid-area: r;
+  }
+  .cPts {
+    grid-area: p;
+  }
+  .cDate {
+    grid-area: d;
+    padding-left: 60px !important;
+    color: var(--muted);
+  }
+  .cStatus {
+    grid-area: s;
+    justify-self: end;
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  .tiles i,
+  .table tbody td,
+  .new,
+  .urgent .tone i {
+    animation: none;
+  }
+}
+/* Touch: the reset link is a full 44px target (history links use the global text-link rule). */
+@media (pointer: coarse) {
+  .textlink {
+    min-height: 44px;
+  }
+}

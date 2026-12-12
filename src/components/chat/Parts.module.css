@@ -1,0 +1,551 @@
+.part {
+  display: grid;
+  gap: var(--s-2);
+}
+.missing {
+  font-size: var(--t-sm);
+  color: var(--muted);
+}
+.k {
+  font: 600 11px / 1.3 var(--f-mono);
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+  color: var(--muted);
+}
+.grounded {
+  font: 400 11px / 1.4 var(--f-mono);
+  color: var(--muted);
+  animation: fade 0.5s var(--after, 300ms) backwards;
+}
+@keyframes fade {
+  from {
+    opacity: 0;
+  }
+}
+.textlink {
+  color: var(--accent);
+  font-weight: 600;
+}
+
+/* ── Picks: compact catalogue rows ────────────────────────────── */
+.picks {
+  display: grid;
+  gap: 6px;
+}
+.picks li {
+  animation: pick-in 0.55s var(--spring) both;
+  animation-delay: var(--d, 0ms);
+}
+@keyframes pick-in {
+  from {
+    transform: translateX(-14px) scale(0.97);
+    opacity: 0;
+  }
+}
+.pick {
+  display: grid;
+  grid-template-columns: 120px minmax(0, 1fr);
+  gap: 14px;
+  padding: 8px;
+  border: 1px solid var(--line-2);
+  background: var(--surface);
+  color: var(--fg);
+  text-decoration: none;
+  transition:
+    transform 0.4s var(--spring),
+    box-shadow 0.3s;
+}
+.pick:hover,
+.pick:focus-visible {
+  transform: translate(-3px, -3px);
+  box-shadow: 6px 6px 0 rgba(11, 50, 48, 0.16);
+  border-color: var(--fg);
+}
+.pick:active {
+  transform: none;
+  box-shadow: none;
+  transition-duration: 0.08s;
+}
+.pick:hover .pickName {
+  color: var(--accent);
+}
+.out {
+  opacity: 0.72;
+}
+.out .pickArt {
+  filter: grayscale(1);
+}
+.pickArt {
+  width: 120px;
+  height: 90px;
+  background: var(--water);
+}
+.pickArt img,
+.pickArt canvas {
+  width: 100%;
+  height: 100%;
+}
+.pickBody {
+  display: grid;
+  gap: 4px;
+  align-content: center;
+  min-width: 0;
+}
+.pickName {
+  font-size: var(--t-md);
+  line-height: 1.25;
+}
+.pickMeta {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  gap: 2px 14px;
+  font: 400 12px / 1.4 var(--f-mono);
+  color: var(--muted);
+}
+.short {
+  color: var(--bad);
+  font-weight: 600;
+}
+.ok {
+  color: var(--ok);
+  font-weight: 600;
+}
+.why {
+  font-size: var(--t-sm);
+  line-height: 1.45;
+  color: var(--muted);
+}
+@media (max-width: 520px) {
+  .pick {
+    grid-template-columns: 88px minmax(0, 1fr);
+    gap: 10px;
+  }
+  .pickArt {
+    width: 88px;
+    height: 66px;
+  }
+}
+
+/* ── Comparison ───────────────────────────────────────────────── */
+/* The frame holds the scroller and the edge fades, which must not scroll with the table. */
+.cmpFrame {
+  position: relative;
+  min-width: 0;
+  animation: part-in 0.55s var(--ease-out) both;
+}
+.cmpWrap {
+  /* Positioned, so the sr-only caption is clipped here and never widens the page. */
+  position: relative;
+  overflow-x: auto;
+  overflow-y: hidden;
+  border: 1px solid var(--line-2);
+  background: var(--surface);
+  scrollbar-width: thin;
+  overscroll-behavior-x: contain;
+  /* One reward column per swipe; the pinned label column is not part of the scrollport. */
+  scroll-snap-type: x mandatory;
+  scroll-padding-inline-start: var(--label-w, 0px);
+}
+/* Fades over the scrolling columns on the side that has more: right of the pinned labels, and at the right edge. */
+.cmpFrame::before,
+.cmpFrame::after {
+  content: '';
+  position: absolute;
+  top: 1px;
+  bottom: 1px;
+  z-index: 2;
+  width: 32px;
+  pointer-events: none;
+  opacity: 0;
+  transition: opacity 0.25s var(--ease-out);
+}
+.cmpFrame::before {
+  left: calc(var(--label-w, 0px) + 1px);
+  background: linear-gradient(90deg, rgba(6, 26, 28, 0.2), transparent);
+  width: 10px;
+}
+.cmpFrame::after {
+  right: 1px;
+  background: linear-gradient(90deg, transparent, var(--surface) 85%);
+}
+.cmpFrame[data-before]::before,
+.cmpFrame[data-after]::after {
+  opacity: 1;
+}
+/* "Swipe to compare": a mono kicker with a tile arrow that nudges right, shown only when the table overflows. */
+.cmpHint {
+  display: inline-flex;
+  align-items: center;
+  justify-self: end;
+  gap: 8px;
+  font: 600 11px / 1.3 var(--f-mono);
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+  color: var(--muted);
+  transition: opacity 0.3s;
+}
+.cmpHint i {
+  width: 12px;
+  height: 10px;
+  background: var(--orange);
+  clip-path: polygon(0 40%, 50% 40%, 50% 0, 100% 50%, 50% 100%, 50% 60%, 0 60%);
+  animation: nudge 1.6s steps(2, jump-none) infinite;
+}
+@keyframes nudge {
+  50% {
+    transform: translateX(4px);
+  }
+}
+.cmpHintDone {
+  opacity: 0.45;
+}
+.cmpHintDone i {
+  animation: none;
+}
+.cmp {
+  width: 100%;
+  border-collapse: collapse;
+  font-size: var(--t-sm);
+}
+/* Reward columns keep a readable width and are the snap points. */
+.cmp thead th {
+  min-width: 156px;
+  scroll-snap-align: start;
+}
+.cmp tbody th,
+.cmp thead td {
+  width: 1%;
+  min-width: 92px;
+  max-width: 120px;
+}
+.cmp th,
+.cmp td {
+  padding: 8px 10px;
+  border-bottom: 1px solid var(--line);
+  text-align: left;
+  vertical-align: top;
+}
+/* Rows of the comparison lay in one after another. */
+.cmp tbody th,
+.cmp tbody td {
+  animation: row-in 0.45s var(--ease-out) backwards;
+  animation-delay: calc(var(--r, 0) * 70ms + 220ms);
+}
+.cmp thead th {
+  animation: row-in 0.45s var(--ease-out) backwards;
+  animation-delay: calc(var(--c, 0) * 90ms + 80ms);
+}
+@keyframes row-in {
+  from {
+    transform: translateY(6px);
+    opacity: 0;
+  }
+}
+@keyframes part-in {
+  from {
+    clip-path: inset(0 0 100% 0);
+  }
+}
+.cmp tbody tr {
+  transition: background-color 0.2s;
+}
+.cmp tbody tr:hover {
+  background: var(--raise);
+}
+.cmp tbody tr:hover th {
+  background: color-mix(in srgb, var(--surface) 94%, var(--fg));
+}
+.cmp tbody tr:last-child th,
+.cmp tbody tr:last-child td {
+  border-bottom: 0;
+}
+.cmp tbody th {
+  position: sticky;
+  left: 0;
+  background: var(--surface);
+  font: 500 11px / 1.4 var(--f-mono);
+  text-transform: uppercase;
+  letter-spacing: 0.05em;
+  color: var(--muted);
+}
+.cmp thead td {
+  position: sticky;
+  left: 0;
+  background: var(--surface);
+}
+.cmpHead {
+  display: grid;
+  gap: 6px;
+  color: var(--fg);
+  font-weight: 700;
+  text-decoration: none;
+}
+.cmpHead img {
+  width: 120px;
+  height: 90px;
+  transition:
+    transform 0.4s var(--spring),
+    box-shadow 0.3s;
+}
+.cmpHead:hover img {
+  transform: translate(-2px, -2px);
+  box-shadow: 4px 4px 0 rgba(11, 50, 48, 0.16);
+}
+.cmpHead:hover span {
+  color: var(--accent);
+  text-decoration: underline;
+}
+
+/* ── Proposal ─────────────────────────────────────────────────── */
+.proposal {
+  position: relative;
+  display: grid;
+  grid-template-columns: 120px minmax(0, 1fr);
+  gap: var(--s-4);
+  padding: 14px;
+  border: 1.5px solid var(--fg);
+  background: var(--surface);
+  box-shadow: 8px 8px 0 rgba(164, 70, 26, 0.25);
+  animation: set-down 0.7s var(--spring) both;
+  transition: box-shadow 0.6s var(--ease-out);
+}
+/* The card arrives lifted, then is set down onto its rust shadow. */
+@keyframes set-down {
+  from {
+    transform: translate(-10px, -10px);
+    box-shadow: 18px 18px 0 rgba(164, 70, 26, 0.08);
+    opacity: 0;
+  }
+}
+.isDone {
+  box-shadow: 8px 8px 0 rgba(79, 177, 177, 0.35);
+}
+/* Redeemed: a teal stamp lands on the corner, in place of a toast. */
+.stamp {
+  position: absolute;
+  top: -12px;
+  right: 14px;
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  padding: 5px 9px;
+  background: var(--teal);
+  color: #061a1c;
+  font: 700 11px / 1 var(--f-mono);
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  box-shadow: 3px 3px 0 rgba(11, 50, 48, 0.2);
+  transform: rotate(-3deg);
+  animation: stamp 0.55s var(--spring) both;
+}
+.stamp i {
+  width: 7px;
+  height: 7px;
+  background: #061a1c;
+}
+@keyframes stamp {
+  from {
+    transform: rotate(-12deg) scale(1.8);
+    opacity: 0;
+  }
+}
+.propArt {
+  width: 120px;
+  height: 90px;
+}
+.propArt canvas {
+  width: 100%;
+  height: 100%;
+}
+.propBody {
+  display: grid;
+  gap: var(--s-2);
+  min-width: 0;
+}
+.propName {
+  font-size: 19px;
+  line-height: 1.2;
+}
+.ledger {
+  display: grid;
+  grid-template-columns: repeat(3, auto);
+  justify-content: start;
+  gap: 4px 28px;
+  font-family: var(--f-mono);
+}
+.ledger dt {
+  font-size: 11px;
+  color: var(--muted);
+  text-transform: uppercase;
+  letter-spacing: 0.05em;
+}
+.ledger dd {
+  font-size: 15px;
+}
+.debit {
+  color: var(--accent);
+}
+.propActions {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 10px 16px;
+  margin-top: 4px;
+}
+.fine {
+  flex: 1 1 200px;
+  font-size: 13px;
+  color: var(--muted);
+}
+/* The tile sits beside the sentence; the sentence wraps as text (a flex row would split it into
+   pieces, leaving a stray space before the full stop). */
+.done {
+  display: grid;
+  grid-template-columns: 10px minmax(0, 1fr);
+  align-items: baseline;
+  gap: 8px;
+  flex: 1 1 100%;
+  font-weight: 600;
+  line-height: 1.45;
+  animation: row-in 0.45s var(--ease-out) 0.2s backwards;
+}
+.done i {
+  width: 10px;
+  height: 10px;
+  background: var(--teal);
+}
+.ref {
+  font-family: var(--f-mono);
+  font-weight: 500;
+  overflow-wrap: anywhere;
+}
+@media (max-width: 760px), (pointer: coarse) {
+  .propActions > button {
+    --h: 44px;
+  }
+}
+@media (max-width: 520px) {
+  .proposal {
+    grid-template-columns: 1fr;
+  }
+  .propArt {
+    width: 100%;
+    height: auto;
+    aspect-ratio: 4 / 3;
+    max-height: 160px;
+  }
+  .ledger {
+    gap: 4px 18px;
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  .picks li,
+  .proposal,
+  .cmpFrame,
+  .cmpHint i,
+  .cmp th,
+  .cmp td,
+  .grounded,
+  .stamp,
+  .done {
+    animation: none;
+  }
+}
+
+/* ── Comparison winners: a small tile on the best value in a row ─── */
+.won {
+  font-weight: 700;
+}
+.winMark {
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+  margin-left: 8px;
+  padding: 2px 5px 2px 3px;
+  background: var(--ok-bg);
+  color: var(--ok);
+  font: 600 10px / 1.2 var(--f-mono);
+  letter-spacing: 0.04em;
+  text-transform: uppercase;
+  white-space: nowrap;
+  vertical-align: 1px;
+  animation: win-in 0.5s var(--spring) backwards;
+  animation-delay: calc(var(--r, 0) * 70ms + 520ms);
+}
+.winMark i {
+  width: 8px;
+  height: 8px;
+  background: var(--orange);
+  box-shadow: 1px 1px 0 var(--teal);
+}
+@keyframes win-in {
+  from {
+    transform: scale(0.4);
+    opacity: 0;
+  }
+}
+
+/* ── After a redemption: the value line and a ten-tile percentile meter ─── */
+.valueLine {
+  display: grid;
+  gap: 6px;
+  flex: 1 1 100%;
+  margin: 0;
+  padding: 10px 12px;
+  border-left: 4px solid var(--teal);
+  background: color-mix(in srgb, var(--water) 22%, var(--surface));
+  font-size: var(--t-sm);
+  line-height: 1.45;
+  animation: part-in 0.55s var(--ease-out) both;
+}
+.valueLine b {
+  font-variant-numeric: tabular-nums;
+}
+.valueTiles {
+  display: grid;
+  grid-template-columns: repeat(10, 14px);
+  gap: 3px;
+}
+.valueTiles i {
+  height: 14px;
+  background: var(--line);
+  animation: tile-drop 0.4s var(--spring) backwards;
+  animation-delay: calc(var(--i, 0) * 50ms + 200ms);
+}
+.valueTiles i.on {
+  background: var(--teal);
+}
+.valueTiles i.on:last-of-type,
+.valueTiles i.on:has(+ i:not(.on)) {
+  background: var(--orange);
+}
+@keyframes tile-drop {
+  from {
+    transform: translateY(-6px);
+    opacity: 0;
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  .winMark,
+  .valueLine,
+  .valueTiles i {
+    animation: none;
+  }
+}
+
+.constraints {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.35rem;
+  list-style: none;
+  padding: 0;
+  margin: 0 0 0.5rem;
+}
+
+.constraints li {
+  border: 1px solid currentColor;
+  border-radius: 1rem;
+  font-size: 0.75rem;
+  padding: 0.15rem 0.5rem;
+}

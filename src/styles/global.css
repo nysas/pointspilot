@@ -1,0 +1,151 @@
+/* Reset, base type, focus, and the few global utilities. Component styles are CSS Modules. */
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+}
+html {
+  -webkit-text-size-adjust: 100%;
+  -webkit-font-smoothing: antialiased;
+  text-rendering: optimizeLegibility;
+  scroll-padding-top: calc(var(--header-h) + 16px);
+}
+html.lenis,
+html.lenis body {
+  height: auto;
+}
+.lenis.lenis-smooth {
+  scroll-behavior: auto !important;
+}
+.lenis.lenis-stopped {
+  overflow: clip;
+}
+body {
+  margin: 0;
+  min-height: 100vh;
+  min-height: 100dvh;
+  /* Nothing (a tipped page, a koi list, a pinned strip) may scroll the page sideways. */
+  overflow-x: clip;
+  background-color: var(--bg);
+  /* The tile grid: the page is laid in 20px tiles. */
+  background-image:
+    linear-gradient(var(--grid) 1px, transparent 1px),
+    linear-gradient(90deg, var(--grid) 1px, transparent 1px);
+  background-size: var(--tile) var(--tile);
+  color: var(--fg);
+  font: 400 var(--t-md) / 1.55 var(--f-sans);
+  font-variation-settings: 'wdth' 100;
+}
+h1,
+h2,
+h3,
+h4,
+p,
+figure,
+blockquote,
+dl,
+dd,
+ul,
+ol {
+  margin: 0;
+}
+ul,
+ol {
+  padding: 0;
+  list-style: none;
+}
+h1,
+h2,
+h3 {
+  font-weight: 800;
+  font-variation-settings: 'wdth' 72;
+  line-height: 0.98;
+  letter-spacing: -0.02em;
+  text-wrap: balance;
+}
+p {
+  text-wrap: pretty;
+}
+a {
+  color: inherit;
+}
+img,
+canvas,
+svg {
+  display: block;
+  max-width: 100%;
+}
+button,
+input,
+select,
+textarea {
+  font: inherit;
+  color: inherit;
+}
+button {
+  cursor: pointer;
+}
+button:disabled {
+  cursor: not-allowed;
+}
+:focus {
+  outline: none;
+}
+:focus-visible {
+  outline: 3px solid var(--focus);
+  outline-offset: 2px;
+  border-radius: var(--r-1);
+}
+/* A heading focused by a route change (so screen readers announce the page) is not a control: no ring. */
+[data-route-focus]:focus,
+[data-route-focus]:focus-visible {
+  outline: none;
+}
+::selection {
+  background: var(--water);
+  color: var(--ink);
+}
+.sr-only {
+  position: absolute !important;
+  width: 1px;
+  height: 1px;
+  margin: -1px;
+  padding: 0;
+  overflow: hidden;
+  clip: rect(0 0 0 0);
+  white-space: nowrap;
+  border: 0;
+}
+.num {
+  font-variant-numeric: tabular-nums;
+}
+/* Inline link whose underline wipes away to the right on hover and grows back from the left. */
+.textlink {
+  padding-bottom: 1px;
+  background: linear-gradient(currentColor, currentColor) no-repeat 0 100% / 100% 1px;
+  text-decoration: none;
+  transition: background-size 0.3s var(--ease-out);
+}
+.textlink:hover {
+  background-position: 100% 100%;
+  background-size: 0 1px;
+}
+/* Touch: an inline link's vertical padding grows its tap area to 44px without moving any text;
+   the underline stays on the text because it is drawn in the content box. */
+@media (pointer: coarse) {
+  a.textlink {
+    padding-block: 14px;
+    background-origin: content-box;
+    background-clip: content-box;
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.001ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.001ms !important;
+    scroll-behavior: auto !important;
+  }
+}

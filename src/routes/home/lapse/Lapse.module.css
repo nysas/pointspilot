@@ -1,0 +1,38 @@
+/* Expiring points: a dark band with the number set in tiles, the copy and actions beside it. */
+.lapse {
+  padding: var(--s-8) 0 var(--s-7);
+  background: var(--ink);
+  color: var(--mint);
+}
+.lapseNum {
+  width: min(100% - var(--gut) * 2, 1100px);
+  margin: 0 auto;
+}
+.lapseNum canvas {
+  width: 100%;
+  height: auto;
+}
+.lapseCopy {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: var(--s-5) var(--s-8);
+  align-items: end;
+  margin-top: calc(-1 * var(--s-6));
+}
+.lapseSide {
+  display: grid;
+  gap: var(--s-4);
+  color: rgba(238, 248, 241, 0.82);
+  font-size: var(--t-md);
+}
+.onDark {
+  background: transparent;
+  color: var(--mint);
+  border-color: var(--mint);
+}
+@media (max-width: 800px) {
+  .lapseCopy {
+    grid-template-columns: 1fr;
+    margin-top: 0;
+  }
+}

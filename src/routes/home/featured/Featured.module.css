@@ -1,0 +1,245 @@
+/*
+ * Featured strip: a horizontal row of rewards. `.pinned` (motion allowed) makes the section tall and
+ * sticky so the page scroll slides the track sideways; without it the track scrolls on its own.
+ */
+.k {
+  font: 500 var(--t-xs) / 1.3 var(--f-mono);
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+  color: var(--muted);
+}
+.ok {
+  color: var(--ok);
+  font: 600 var(--t-xs) / 1.3 var(--f-mono);
+}
+.short {
+  color: var(--muted);
+  font: 500 var(--t-xs) / 1.3 var(--f-mono);
+}
+.strip {
+  position: relative;
+  padding: var(--s-8) 0 var(--s-6);
+}
+.stripStick {
+  position: relative;
+  overflow: hidden;
+  /* clip, where supported: a frame that can't scroll can't be scrolled sideways by focus either. */
+  overflow: clip;
+}
+.stripWord {
+  display: none;
+  position: absolute;
+  left: 0;
+  bottom: 2svh;
+  width: 120vw;
+  opacity: 0.16;
+  transform: translateX(calc(var(--p, 0) * -55vw));
+  pointer-events: none;
+}
+.pixelWide {
+  width: 100%;
+  height: auto;
+}
+.stripHead {
+  position: relative;
+  z-index: 1;
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  align-items: end;
+  gap: var(--s-3);
+  width: min(100%, var(--wrap));
+  margin: 0 auto;
+  padding: 0 var(--gut) var(--s-5);
+}
+.stripMsg {
+  padding: 0 var(--gut);
+}
+.stripTrack {
+  position: relative;
+  display: flex;
+  gap: var(--s-5);
+  padding: var(--s-2) var(--gut) var(--s-6);
+  overflow-x: auto;
+  scroll-snap-type: x mandatory;
+  scroll-padding: 0 var(--gut);
+  scrollbar-width: thin;
+  /* An intentional scroller: the far edge fades to say there is more. */
+  mask-image: linear-gradient(90deg, #000 calc(100% - var(--gut) - 24px), transparent);
+}
+.stripItem {
+  flex: none;
+  width: min(78vw, 300px);
+  display: grid;
+  align-content: start;
+  gap: var(--s-3);
+  scroll-snap-align: start;
+  text-decoration: none;
+}
+.stripItem:focus-visible {
+  outline: none;
+}
+.stripArt {
+  display: block;
+  aspect-ratio: 4 / 3;
+  background: var(--water);
+  box-shadow: 12px 12px 0 rgba(11, 50, 48, 0.12);
+  transition:
+    box-shadow 0.35s var(--spring),
+    translate 0.45s var(--spring);
+}
+.stripArt img,
+.stripArt canvas {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+.stripItem:hover .stripArt,
+.stripItem:focus-visible .stripArt {
+  translate: -4px -4px;
+  box-shadow: 18px 18px 0 rgba(164, 70, 26, 0.3);
+}
+.stripItem:focus-visible .stripArt {
+  outline: 3px solid var(--focus);
+  outline-offset: 4px;
+}
+.stripMeta {
+  display: grid;
+  gap: 4px;
+}
+.stripMeta b {
+  font-weight: 700;
+  font-size: var(--t-lg);
+  line-height: 1.2;
+  text-decoration: underline 2px transparent;
+  text-underline-offset: 4px;
+  transition: text-decoration-color 0.2s;
+}
+.stripItem:hover .stripMeta b,
+.stripItem:focus-visible .stripMeta b {
+  text-decoration-color: var(--accent-fill);
+}
+.stripPts {
+  font: 700 var(--t-sm) / 1.3 var(--f-sans);
+  font-variant-numeric: tabular-nums;
+}
+.stripPts small {
+  font: 500 0.82em / 1 var(--f-mono);
+  opacity: 0.72;
+}
+.stripEnd {
+  flex: none;
+  display: grid;
+  align-content: center;
+  gap: var(--s-2);
+  padding: 0 var(--s-7) 0 var(--s-4);
+  text-decoration: none;
+  scroll-snap-align: start;
+}
+.stripEndBig {
+  font-weight: 800;
+  font-variation-settings: 'wdth' 72;
+  font-size: clamp(56px, 10vw, 160px);
+  line-height: 0.9;
+  color: var(--accent);
+  transition:
+    color 0.2s,
+    translate 0.45s var(--spring);
+}
+.stripEnd:hover .stripEndBig,
+.stripEnd:focus-visible .stripEndBig {
+  color: var(--fg);
+  translate: 8px 0;
+}
+.rail {
+  position: absolute;
+  left: var(--gut);
+  right: var(--gut);
+  bottom: max(3svh, 18px);
+  display: flex;
+  align-items: center;
+  gap: var(--s-3);
+  font: 500 var(--t-xs) / 1 var(--f-mono);
+  color: var(--muted);
+  font-variant-numeric: tabular-nums;
+}
+.railTiles {
+  display: flex;
+  gap: 3px;
+}
+.railTiles i {
+  position: relative;
+  width: 18px;
+  height: 6px;
+  background: var(--line);
+  overflow: hidden;
+}
+.railTiles i::after {
+  content: '';
+  position: absolute;
+  inset: 0;
+  background: var(--accent-fill);
+  transform-origin: 0 50%;
+  transform: scaleX(clamp(0, calc(var(--p, 0) * var(--n) - var(--i)), 1));
+}
+
+/* Pinned: the page scroll slides the strip sideways. */
+.pinned {
+  height: calc(var(--n) * 30vh + 100vh);
+  padding: 0;
+}
+.pinned .stripWord {
+  display: block;
+}
+.pinned .stripStick {
+  position: sticky;
+  top: 0;
+  height: 100svh;
+  display: grid;
+  align-content: center;
+}
+.pinned .stripHead {
+  position: absolute;
+  top: calc(var(--header-h) + 4vh);
+  left: 0;
+  right: 0;
+}
+.pinned .stripTrack {
+  width: max-content;
+  overflow: visible;
+  padding: 12vh var(--gut) 0 max(var(--gut), 36vw);
+  gap: 6vw;
+  will-change: transform;
+}
+.pinned .stripItem {
+  width: clamp(240px, 22vw, 360px);
+  transform: translateY(calc((var(--y) - 1) * 6vh));
+}
+.pinned .stripArt {
+  transform: translateX(calc((var(--p, 0) - var(--c)) * var(--sp) * 1px));
+}
+.pinned .stripMeta {
+  transform: translateX(calc((var(--p, 0) - var(--c)) * var(--sp) * -0.25px));
+}
+@media (max-width: 700px) {
+  .pinned {
+    height: calc(var(--n) * 42vh + 100vh);
+  }
+  .pinned .stripTrack {
+    padding: 8vh var(--gut) 0 var(--gut);
+    gap: 12vw;
+  }
+  .pinned .stripItem {
+    width: 70vw;
+    transform: translateY(calc((var(--y) - 1) * 3vh));
+  }
+  .pinned .stripArt {
+    transform: translateX(calc((var(--p, 0) - var(--c)) * var(--sp) * 0.4px));
+  }
+  /* On a phone the word sits behind the names: quieter, so they read cleanly. */
+  .stripWord {
+    width: 220vw;
+    bottom: 14svh;
+    opacity: 0.09;
+  }
+}

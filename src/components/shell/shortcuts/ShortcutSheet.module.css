@@ -1,0 +1,217 @@
+/* The "?" sheet: a square card on the tile grid, keys drawn as raised tiles. */
+.sheet {
+  width: min(460px, calc(100vw - 32px));
+  max-height: calc(100dvh - 32px);
+  padding: 0;
+  overflow: auto;
+  border: 1.5px solid var(--fg);
+  border-radius: var(--r-1);
+  background: var(--surface);
+  color: var(--fg);
+  box-shadow: 14px 14px 0 rgba(11, 50, 48, 0.25);
+  animation: sheet-in 0.5s var(--spring) both;
+}
+.sheet::backdrop {
+  background: rgba(11, 50, 48, 0.45);
+  backdrop-filter: blur(2px);
+  animation: fade-in 0.25s both;
+}
+.closing {
+  animation: sheet-out 0.2s var(--ease-inout) both;
+}
+.closing::backdrop {
+  animation: fade-out 0.2s both;
+}
+@keyframes sheet-in {
+  from {
+    transform: translateY(20px) scale(0.97);
+    clip-path: inset(0 0 100% 0);
+  }
+  60% {
+    clip-path: inset(0 0 0 0);
+  }
+}
+@keyframes sheet-out {
+  to {
+    transform: translateY(12px) scale(0.98);
+    clip-path: inset(100% 0 0 0);
+  }
+}
+@keyframes fade-in {
+  from {
+    opacity: 0;
+  }
+}
+@keyframes fade-out {
+  to {
+    opacity: 0;
+  }
+}
+.card {
+  display: grid;
+  gap: var(--s-5);
+  padding: var(--s-5);
+}
+/* A row of pond tiles along the top edge. */
+.card::before {
+  content: '';
+  height: 8px;
+  margin: calc(-1 * var(--s-5)) calc(-1 * var(--s-5)) 0;
+  background:
+    linear-gradient(90deg, var(--teal) 0 8px, transparent 8px) 0 0 / 40px 8px repeat-x,
+    linear-gradient(90deg, transparent 10px, var(--water-2) 10px 18px, transparent 18px) 0 0 / 40px 8px
+      repeat-x,
+    linear-gradient(90deg, transparent 30px, var(--accent-fill) 30px 38px, transparent 38px) 0 0 / 120px 8px
+      repeat-x;
+}
+.head {
+  position: relative;
+  display: grid;
+  gap: 8px;
+  padding-right: 72px;
+}
+.kicker {
+  display: flex;
+  align-items: center;
+  gap: 3px;
+  font: 600 11px / 1 var(--f-mono);
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: var(--muted);
+}
+.kicker i {
+  width: 6px;
+  height: 6px;
+  background: var(--teal);
+}
+.kicker i:nth-child(2) {
+  background: var(--water-2);
+}
+.kicker i:nth-child(3) {
+  margin-right: 8px;
+  background: var(--accent-fill);
+}
+.title {
+  font-size: 34px;
+}
+.x {
+  position: absolute;
+  top: -6px;
+  right: -8px;
+  min-height: 40px;
+  padding: 0 10px;
+  border: 0;
+  background: none;
+  font: 600 13px / 1 var(--f-sans);
+  color: var(--muted);
+  cursor: pointer;
+}
+.x:hover {
+  color: var(--fg);
+  text-decoration: underline;
+  text-underline-offset: 3px;
+}
+.group {
+  display: grid;
+  gap: var(--s-2);
+}
+.groupTitle {
+  font: 600 11px / 1.3 var(--f-mono);
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: var(--accent);
+}
+.list {
+  border-top: 1px solid var(--line);
+}
+.row {
+  display: grid;
+  grid-template-columns: minmax(8.5rem, auto) 1fr;
+  align-items: center;
+  gap: var(--s-3);
+  padding: 10px 0;
+  border-bottom: 1px solid var(--line);
+}
+.row dd {
+  margin: 0;
+  font-size: 15px;
+  line-height: 1.35;
+}
+.keys,
+.keyWrap {
+  display: inline-flex;
+  align-items: center;
+}
+.then {
+  margin: 0 8px;
+  font: 500 10px / 1 var(--f-mono);
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: var(--muted);
+}
+/* A key is a raised square tile; the first key of a chord carries an orange corner tile. */
+.key {
+  position: relative;
+  display: inline-grid;
+  place-items: center;
+  min-width: 30px;
+  height: 30px;
+  padding: 0 8px;
+  border: 1.5px solid var(--fg);
+  border-radius: var(--r-1);
+  background: var(--surface-2);
+  color: var(--fg);
+  box-shadow: 2px 2px 0 var(--fg);
+  font: 600 13px / 1 var(--f-mono);
+}
+.key[data-lead]::after {
+  content: '';
+  position: absolute;
+  top: -1.5px;
+  right: -1.5px;
+  width: 7px;
+  height: 7px;
+  background: var(--accent-fill);
+}
+.note {
+  font: 500 12px / 1.4 var(--f-mono);
+  color: var(--muted);
+}
+
+/* The "g …" hint, bottom left, while the second key is awaited. */
+.chord {
+  position: fixed;
+  left: 16px;
+  bottom: 16px;
+  z-index: 90;
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  padding: 8px 12px 8px 8px;
+  border: 1.5px solid var(--fg);
+  border-radius: var(--r-1);
+  background: var(--surface);
+  color: var(--fg);
+  box-shadow: 4px 4px 0 rgba(11, 50, 48, 0.25);
+  font: 600 12px / 1 var(--f-mono);
+  letter-spacing: 0.04em;
+  animation: chord-in 0.35s var(--spring) both;
+}
+@keyframes chord-in {
+  from {
+    opacity: 0;
+    transform: translateY(8px);
+  }
+}
+@media (max-width: 420px) {
+  .row {
+    grid-template-columns: 7.5rem 1fr;
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  .sheet,
+  .sheet::backdrop,
+  .chord {
+    animation: none;
+  }
+}

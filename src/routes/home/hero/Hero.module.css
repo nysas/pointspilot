@@ -1,0 +1,79 @@
+/*
+ * The hero's frame: a tall section with a sticky stage the pond fills, then melts out of. The copy
+ * layers and the seam have their own modules.
+ */
+.hero {
+  --rest: 0.36;
+  position: relative;
+  z-index: 1;
+  /* Sit under the fixed header: the pond runs to the top edge. */
+  margin-top: calc(-1 * var(--header-h));
+  height: 200svh;
+}
+.still {
+  height: 100svh;
+}
+/* The pond melts into the next section: it rises behind the stage while the tiles drip, so the
+   screen is never an empty field mid-melt. With reduced motion there is no melt and no tuck. */
+.hero:not(.still) + section {
+  position: relative;
+  z-index: 0;
+  /* Most of the melt's scroll (the stage is pinned for 100svh, 75svh on phones). */
+  margin-top: -75svh;
+}
+.stage {
+  --split: var(--rest);
+  --melt: 0;
+  position: sticky;
+  top: 0;
+  height: 100svh;
+  overflow: hidden;
+  isolation: isolate;
+  touch-action: pan-y;
+}
+/* Until the pond has drawn (or if the catalogue fails), paint the two halves flat. */
+.stage::before {
+  content: '';
+  position: absolute;
+  inset: 0;
+  z-index: -1;
+  background: linear-gradient(90deg, var(--ink) calc(var(--split) * 100%), var(--water) 0);
+  transition: opacity 0.8s;
+}
+.stage[data-pond]::before {
+  opacity: 0;
+}
+.stage[data-dragging] {
+  cursor: ew-resize;
+  user-select: none;
+}
+.pond {
+  z-index: 0;
+  /* The slowest columns would still be dripping over the next section's copy: fade out at the end. */
+  opacity: clamp(0, (1 - var(--melt)) * 2.5, 1);
+}
+@media (max-width: 700px) {
+  .hero {
+    --rest: 0.2;
+    height: 175svh;
+  }
+  .still {
+    height: 100svh;
+  }
+  .hero:not(.still) + section {
+    margin-top: -56svh;
+  }
+  /* The seam runs across: statement on top, pond below. */
+  .stage::before {
+    background: linear-gradient(180deg, var(--ink) calc(var(--split) * 100%), var(--water) 0);
+  }
+}
+
+:root[data-theme='dark'] .stage::before {
+  background: linear-gradient(90deg, #071a1b calc(var(--split) * 100%), var(--deep) 0);
+}
+@media (max-width: 700px) {
+  :root[data-theme='dark'] .stage::before {
+    background: linear-gradient(180deg, #071a1b calc(var(--split) * 100%), var(--deep) 0);
+  }
+}

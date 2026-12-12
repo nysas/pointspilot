@@ -1,0 +1,48 @@
+/* Ten square tiles that fill as the balance covers a price. */
+.cover {
+  display: inline-grid;
+  grid-template-columns: repeat(10, 7px);
+  gap: 2px;
+}
+/* When the balance changes, tiles fill (or empty) in sequence, left to right, one step each. */
+.cover i {
+  height: 7px;
+  background: var(--line-2);
+  transition: background-color 0.24s steps(2);
+  transition-delay: calc(var(--i) * 45ms);
+}
+.cover i.on {
+  background: var(--teal);
+}
+.cover i.on:nth-child(3n) {
+  background: var(--water-2);
+}
+/* Large: tiles up to 28px that pop into place one after another. */
+.lg {
+  display: grid;
+  grid-template-columns: repeat(10, minmax(14px, 28px));
+  gap: 3px;
+}
+.lg i {
+  height: auto;
+  aspect-ratio: 1;
+}
+.lg i.on,
+.lg i.on:nth-child(3n) {
+  background: var(--orange);
+  animation: tile-set 0.5s var(--spring) both;
+  animation-delay: calc(var(--i) * 40ms + 150ms);
+}
+.lg i.on:nth-child(3n) {
+  background: color-mix(in srgb, var(--orange) 82%, var(--rust));
+}
+@keyframes tile-set {
+  from {
+    transform: scale(0.2);
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  .lg i.on {
+    animation: none;
+  }
+}
