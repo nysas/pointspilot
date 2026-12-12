@@ -5,7 +5,7 @@
   "functions": {
     "api/index.ts": {
       "maxDuration": 60,
-      "includeFiles": "src/server/prompts/**"
+      "includeFiles": "{src/**,node_modules/@esbuild/**}"
     }
   },
   "rewrites": [
