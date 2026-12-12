@@ -7,8 +7,8 @@ It runs without any API key: with no provider configured the server uses a scrip
 ## Links
 
 - **Live site (mock mode):** https://pointspilot-six.vercel.app, hosted on Vercel with the API as a Node.js function (`api/index.ts`, `vercel.json`)
-- **Repository (private, access by invitation):** https://github.com/nysas/pointspilot
-- **Demo video:** [v1.0 release asset](https://github.com/nysas/pointspilot/releases/download/v1.0/pointspilot-demo-final.mp4) (needs repository access)
+- **Repository:** https://github.com/nysas/pointspilot
+- **Demo video:** [v1.0 release asset](https://github.com/nysas/pointspilot/releases/download/v1.0/pointspilot-demo-final.mp4)
 
 ## Setup
 
@@ -132,7 +132,7 @@ The brief says to pick at most two. All five are built; **please score Retrieval
 
 ## Trade-offs and what I cut
 
-- **Private repository, mock-mode deployment.** The repository stays private during hiring; the live site on Vercel runs the scripted mock model, so it needs no key. `npm run build && npm start` with `NODE_ENV=production` still serves everything from one process. On Vercel the wallet lives in function memory and can reset to the seeded balance when the function goes idle.
+- **Public repository, mock-mode deployment.** The live site on Vercel runs the scripted mock model, so it needs no key. `npm run build && npm start` with `NODE_ENV=production` still serves everything from one process. On Vercel the wallet lives in function memory and can reset to the seeded balance when the function goes idle.
 - **In-memory state.** Wallet, history, rate limits and call logs reset on restart, as the brief allows. Real use needs authentication, transactional storage and a shared rate limiter.
 - **Pattern-based redaction.** Good enough for a demo; a bank would put a reviewed DLP service in front.
 - **Live evals on one model.** The live run used a small, cheap model through a local OpenAI-compatible endpoint. Rules that matter (stock, budget, deadline, confirmation, injection, off-topic) are enforced in server code, so they do not depend on the model; free-text quality on larger models is untested.
