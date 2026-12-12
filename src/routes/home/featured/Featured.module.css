@@ -207,6 +207,9 @@
 .pinned .stripTrack {
   width: max-content;
   overflow: visible;
+  /* The edge fade is for the scroller. Pinned, it is not needed, and Safari clips the mask at the
+     track's box, cutting off the names of cards nudged down by --y. */
+  mask-image: none;
   padding: 12vh var(--gut) 0 max(var(--gut), 36vw);
   gap: 6vw;
   will-change: transform;
