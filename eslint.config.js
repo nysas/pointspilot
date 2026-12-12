@@ -59,6 +59,7 @@ export default tseslint.config(
   },
   {
     files: [
+      'api/**/*.ts',
       'src/server/**/*.ts',
       'tests/server/**/*.ts',
       'evals/**/*.ts',

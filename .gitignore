@@ -9,3 +9,4 @@ test-results
 /recordings/
 *.log
 .DS_Store
+.vercel
