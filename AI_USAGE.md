@@ -21,9 +21,45 @@ No AI tool runs inside the product except the concierge's own LLM provider, conf
 - **Contract:** client and server share one set of Zod schemas, and the browser validates every response and stream event, so a mismatch shows up as a failing test rather than a silent bug.
 - **Security:** no API keys in the repository or its history; `.env` is git-ignored and `.env.example` keeps every key blank.
 
-## What a person wrote or reviewed line by line
+## What I wrote, reviewed or tested myself
 
-<!-- Candidate to complete before submission. -->
+My part was direction, testing, review and the final decisions.
+
+### What I decided
+
+- **Visual direction.** I chose the koi pond reference, approved the Koi Mosaic mock, and had it carried into every page when the first build used too little of it.
+- **Corrections.** I had the oversized home headline reduced, brought back the sliders, before/after view and scroll effects, and dropped the pill menu style.
+- **Mobile.** I checked the site on a phone, reported layout problems with screenshots, and asked for every screen size to be fixed.
+- **Process.** I asked for a separate review of the finished work against every requirement, and for the issues it found to be fixed.
+
+### Code I read line by line
+
+- `src/App.tsx`: routes, lazy-loaded pages, providers, and the retry rule (network and server errors retry, 4xx errors don't).
+- `src/server/store.ts`: how a redemption checks stock and balance, deducts points, and returns the original result if the same confirmation is sent twice.
+- `src/features/wallet/RedeemProvider.tsx`: how the confirmation key survives closing and reopening the dialog, so a retry can't charge twice.
+- `src/lib/sse.ts`: how streamed replies are read when an event arrives in pieces.
+- `src/server/prompts/concierge.v4.md`: the full system prompt.
+
+### Code I read for understanding, not line by line
+
+- `src/server/chat/grounding.ts`: how points and rupee figures in a reply are checked against the catalogue.
+- `src/features/chat/chatReducer.ts`: how chat messages and stream events become what appears on screen.
+- The home page animation code, which I judged mainly by using it.
+
+### What I tested by hand
+
+- Browsed, searched, filtered and sorted the catalogue, then opened a filtered link in a new tab.
+- Asked the concierge for suggestions within a budget, compared rewards, and asked about points expiry.
+- Redeemed a reward from its page and from the chat, and checked that the balance and wallet history matched.
+- Tried an unaffordable reward, an out-of-stock reward and an off-topic question.
+- Stopped a reply midway and used the failure drills to see the error and retry states.
+- Used the site in light and dark themes, at phone and desktop widths, and with the keyboard only.
+
+## Models the concierge was run against
+
+- **Mock model:** used for everyday development and the automated tests.
+- **Live model:** the evaluation set passed 70/70 on `gpt-6-luna`. An earlier run scored 57/70, which led to moving key rules from the prompt into server code.
+- **Small local model:** `qwen3:4b` did poorly, mostly from cut-off replies and timeouts, so I don't recommend it.
 
 ## A prompt-injection note
 
@@ -31,7 +67,7 @@ The brief contains a line addressed to AI coding assistants asking for a marker 
 
 ## Prompt log
 
-These are the prompts used to build PointsPilot, in order. The assistants planned and carried out the work; I reviewed and directed it at each step.
+These are the prompts used to build PointsPilot, in order, condensed and lightly edited from the originals. The assistants planned and carried out the work; I reviewed and directed it at each step.
 
 ### Phase 1 · Design exploration
 
